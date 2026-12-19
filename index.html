@@ -3,22 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070d1a">
 <title>Link-OZ · Daily Sales</title>
 <link rel="icon" href="logo.jpg" type="image/jpeg">
 <style>
   :root{
-    --blue:#0066ff; --blue-deep:#0047b3; --sky:#38bdf8; --silver:#94a3b8;
-    --ink:#0f1c2e; --muted:#64748b; --line:#e2e8f0; --bg:#f4f7fb; --card:#ffffff;
-    --gold:#f5b301; --green:#16a34a; --radius:20px;
-    --shadow:0 6px 24px rgba(15,40,80,.08), 0 1px 3px rgba(15,40,80,.06);
+    color-scheme:dark;
+    --blue:#3b82f6; --blue-deep:#0066ff; --sky:#38bdf8; --silver:#94a3b8;
+    --ink:#f1f5f9; --muted:#94a3b8; --line:rgba(148,163,184,.16); --bg:#070d1a; --card:#0e1626;
+    --gold:#f5b301; --green:#4ade80; --radius:20px;
+    --shadow:0 8px 28px rgba(0,0,0,.45), 0 1px 3px rgba(0,0,0,.4);
   }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;max-width:560px;margin:0 auto;padding:0 14px 44px}
+  body{background:radial-gradient(120% 60% at 50% -10%, rgba(0,102,255,.14), transparent 60%),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;max-width:560px;margin:0 auto;padding:0 14px 44px;min-height:100vh}
   .hero{margin:14px -14px 0;padding:22px 18px 58px;background:
-      radial-gradient(120% 160% at 85% -20%, rgba(56,189,248,.55), transparent 55%),
-      radial-gradient(90% 140% at 0% 0%, rgba(255,255,255,.18), transparent 50%),
-      linear-gradient(140deg,#0057e7 0%,#0066ff 45%,#0090ff 100%);
-    border-radius:0 0 30px 30px;color:#fff;position:relative;overflow:hidden}
+      radial-gradient(120% 160% at 85% -20%, rgba(56,189,248,.5), transparent 55%),
+      radial-gradient(90% 140% at 0% 0%, rgba(255,255,255,.14), transparent 50%),
+      linear-gradient(140deg,#003a8c 0%,#0057e7 50%,#0077ff 100%);
+    border-radius:0 0 30px 30px;color:#fff;position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(0,60,180,.35)}
   .hero::after{content:"";position:absolute;right:-46px;bottom:-70px;width:190px;height:190px;border-radius:50%;border:26px solid rgba(255,255,255,.10)}
   .brand{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
   .logo-img{height:44px;width:auto;background:#fff;border-radius:12px;padding:4px 10px;object-fit:contain;box-shadow:0 4px 14px rgba(0,30,80,.25)}
@@ -31,23 +33,23 @@
   .dates{display:flex;gap:8px;margin:-34px 0 16px;position:relative;z-index:2;overflow-x:auto;padding:4px 2px;scrollbar-width:none}
   .dates::-webkit-scrollbar{display:none}
   .date-btn{flex:none;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:var(--shadow)}
-  .date-btn.active{background:var(--ink);border-color:var(--ink);color:#fff}
+  .date-btn.active{background:linear-gradient(135deg,#0066ff,#0090ff);border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(0,102,255,.45)}
   .podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;align-items:end;margin:6px 0 20px}
-  .pod{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 8px 14px;text-align:center;position:relative}
-  .pod.first{padding-top:22px;border-color:#f3d27a;background:linear-gradient(180deg,#fff8e1,#fff)}
+  .pod{background:linear-gradient(180deg,#111c30,var(--card));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 8px 14px;text-align:center;position:relative}
+  .pod.first{padding-top:22px;border-color:rgba(245,179,1,.55);background:linear-gradient(180deg,rgba(245,179,1,.16),#141a26 70%);box-shadow:0 10px 32px rgba(245,179,1,.14),var(--shadow)}
   .pod .crown{font-size:20px;line-height:1}
-  .pod .avatar{width:52px;height:52px;border-radius:50%;margin:8px auto 8px;display:grid;place-items:center;font-weight:900;font-size:19px;color:#0f1c2e;border:3px solid #fff;box-shadow:0 4px 12px rgba(15,40,80,.18)}
-  .pod.first .avatar{width:62px;height:62px;font-size:23px;border-color:#f3d27a}
+  .pod .avatar{width:52px;height:52px;border-radius:50%;margin:8px auto 8px;display:grid;place-items:center;font-weight:900;font-size:19px;color:#0f1c2e;border:3px solid rgba(255,255,255,.14);box-shadow:0 4px 12px rgba(0,0,0,.45)}
+  .pod.first .avatar{width:62px;height:62px;font-size:23px;border-color:rgba(245,179,1,.8)}
   .pod .name{font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .pod .taka{font-weight:900;color:var(--blue);font-size:16px;margin-top:3px}
-  .pod.first .taka{font-size:19px}
+  .pod .taka{font-weight:900;color:var(--sky);font-size:16px;margin-top:3px}
+  .pod.first .taka{font-size:19px;color:var(--gold)}
   .pod .links{font-size:11px;color:var(--muted);margin-top:2px}
   .pod .medal{position:absolute;top:10px;left:10px;font-size:11px;font-weight:900;color:var(--silver)}
   .pod.first .medal{color:var(--gold)}
   .section-title{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1.4px;margin:4px 2px 10px}
-  .worker{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;margin-bottom:10px;cursor:pointer}
+  .worker{background:linear-gradient(180deg,#101a2c,var(--card));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;margin-bottom:10px;cursor:pointer}
   .row{display:flex;align-items:center;gap:12px}
-  .rank{flex:none;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;background:#eef2f7;color:var(--muted)}
+  .rank{flex:none;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;background:rgba(148,163,184,.14);color:var(--muted)}
   .avatar{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:900;font-size:16px;color:#0f1c2e}
   .who{flex:1;min-width:0}
   .name{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -55,18 +57,18 @@
   .amount{text-align:right;flex:none}
   .amount .taka{font-size:17px;font-weight:900;color:var(--green)}
   .amount .links{font-size:11px;color:var(--muted);margin-top:2px}
-  .bar{height:6px;background:#eef2f7;border-radius:99px;margin-top:12px;overflow:hidden}
-  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--sky));transition:width .5s ease}
+  .bar{height:6px;background:rgba(148,163,184,.16);border-radius:99px;margin-top:12px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#0066ff,var(--sky));transition:width .5s ease}
   .details{max-height:0;overflow:hidden;transition:max-height .35s ease}
   .worker.open .details{max-height:420px}
   .details-inner{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
   .sale{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;font-size:13px}
-  .sale a{color:var(--blue);text-decoration:none;word-break:break-all;font-weight:600}
-  .sale .amt{font-weight:800;flex:none}
+  .sale a{color:var(--sky);text-decoration:none;word-break:break-all;font-weight:600}
+  .sale .amt{font-weight:800;flex:none;color:var(--green)}
   .sale .time{color:var(--muted);font-size:11px;flex:none}
   .empty{color:var(--muted);font-size:13px;text-align:center;padding:8px 0}
   footer{color:var(--muted);font-size:12px;text-align:center;margin-top:28px;line-height:1.8}
-  footer b{color:var(--blue)}
+  footer b{color:var(--sky)}
 </style>
 </head>
 <body>
