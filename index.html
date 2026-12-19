@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Link-OZ · Daily Sales</title>
+<link rel="icon" href="logo.jpg" type="image/jpeg">
+<style>
+  :root{
+    --blue:#0066ff; --blue-deep:#0047b3; --sky:#38bdf8; --silver:#94a3b8;
+    --ink:#0f1c2e; --muted:#64748b; --line:#e2e8f0; --bg:#f4f7fb; --card:#ffffff;
+    --gold:#f5b301; --green:#16a34a; --radius:20px;
+    --shadow:0 6px 24px rgba(15,40,80,.08), 0 1px 3px rgba(15,40,80,.06);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;max-width:560px;margin:0 auto;padding:0 14px 44px}
+  .hero{margin:14px -14px 0;padding:22px 18px 58px;background:
+      radial-gradient(120% 160% at 85% -20%, rgba(56,189,248,.55), transparent 55%),
+      radial-gradient(90% 140% at 0% 0%, rgba(255,255,255,.18), transparent 50%),
+      linear-gradient(140deg,#0057e7 0%,#0066ff 45%,#0090ff 100%);
+    border-radius:0 0 30px 30px;color:#fff;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-46px;bottom:-70px;width:190px;height:190px;border-radius:50%;border:26px solid rgba(255,255,255,.10)}
+  .brand{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+  .logo-img{height:44px;width:auto;background:#fff;border-radius:12px;padding:4px 10px;object-fit:contain;box-shadow:0 4px 14px rgba(0,30,80,.25)}
+  .brand h1{font-size:19px;font-weight:800;letter-spacing:.2px}
+  .brand .sub{font-size:12px;opacity:.85;margin-top:1px}
+  .hero-total{margin-top:20px;position:relative;z-index:1}
+  .hero-total .lbl{font-size:12px;opacity:.85;text-transform:uppercase;letter-spacing:1.2px}
+  .hero-total .num{font-size:42px;font-weight:900;line-height:1.1;letter-spacing:-.5px}
+  .hero-total .meta{font-size:13px;opacity:.9;margin-top:2px}
+  .dates{display:flex;gap:8px;margin:-34px 0 16px;position:relative;z-index:2;overflow-x:auto;padding:4px 2px;scrollbar-width:none}
+  .dates::-webkit-scrollbar{display:none}
+  .date-btn{flex:none;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:var(--shadow)}
+  .date-btn.active{background:var(--ink);border-color:var(--ink);color:#fff}
+  .podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;align-items:end;margin:6px 0 20px}
+  .pod{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 8px 14px;text-align:center;position:relative}
+  .pod.first{padding-top:22px;border-color:#f3d27a;background:linear-gradient(180deg,#fff8e1,#fff)}
+  .pod .crown{font-size:20px;line-height:1}
+  .pod .avatar{width:52px;height:52px;border-radius:50%;margin:8px auto 8px;display:grid;place-items:center;font-weight:900;font-size:19px;color:#0f1c2e;border:3px solid #fff;box-shadow:0 4px 12px rgba(15,40,80,.18)}
+  .pod.first .avatar{width:62px;height:62px;font-size:23px;border-color:#f3d27a}
+  .pod .name{font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pod .taka{font-weight:900;color:var(--blue);font-size:16px;margin-top:3px}
+  .pod.first .taka{font-size:19px}
+  .pod .links{font-size:11px;color:var(--muted);margin-top:2px}
+  .pod .medal{position:absolute;top:10px;left:10px;font-size:11px;font-weight:900;color:var(--silver)}
+  .pod.first .medal{color:var(--gold)}
+  .section-title{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1.4px;margin:4px 2px 10px}
+  .worker{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;margin-bottom:10px;cursor:pointer}
+  .row{display:flex;align-items:center;gap:12px}
+  .rank{flex:none;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;background:#eef2f7;color:var(--muted)}
+  .avatar{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:900;font-size:16px;color:#0f1c2e}
+  .who{flex:1;min-width:0}
+  .name{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .meta{color:var(--muted);font-size:12px;margin-top:2px}
+  .amount{text-align:right;flex:none}
+  .amount .taka{font-size:17px;font-weight:900;color:var(--green)}
+  .amount .links{font-size:11px;color:var(--muted);margin-top:2px}
+  .bar{height:6px;background:#eef2f7;border-radius:99px;margin-top:12px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--sky));transition:width .5s ease}
+  .details{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .worker.open .details{max-height:420px}
+  .details-inner{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
+  .sale{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;font-size:13px}
+  .sale a{color:var(--blue);text-decoration:none;word-break:break-all;font-weight:600}
+  .sale .amt{font-weight:800;flex:none}
+  .sale .time{color:var(--muted);font-size:11px;flex:none}
+  .empty{color:var(--muted);font-size:13px;text-align:center;padding:8px 0}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:28px;line-height:1.8}
+  footer b{color:var(--blue)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="brand">
+    <img class="logo-img" src="logo.jpg" alt="Link-OZ logo">
+    <div>
+      <h1>Daily Sales</h1>
+      <div class="sub">প্রতিদিনের হিসাব · সকাল ৯টা – রাত ১১টা</div>
+    </div>
+  </div>
+  <div class="hero-total">
+    <div class="lbl" id="heroLbl">আজকের মোট সেল</div>
+    <div class="num" id="heroNum">৳0</div>
+    <div class="meta" id="heroMeta"></div>
+  </div>
+</header>
+
+<nav class="dates" id="dates"></nav>
+
+<div class="section-title">🏆 টপ ৩ সেলার</div>
+<section class="podium" id="podium"></section>
+
+<div class="section-title">সবার হিসাব</div>
+<main id="list"></main>
+
+<footer>হিসাব অটোমেটিক আপডেট হয় গ্রুপ থেকে<br><b>Link-OZ</b> · RBJ</footer>
+
+<script>
+const WORKERS = [
+  {id:"rbj",   name:"RBJ",              color:"#f5c451"},
+  {id:"rabbi", name:"Rabbi",            color:"#7dd3fc"},
+  {id:"arif",  name:"arifhossain343592",color:"#c4b5fd"},
+  {id:"bins",  name:"Bin's",            color:"#f9a8d4"},
+  {id:"farhan",name:"Farhan",           color:"#6ee7b7"},
+  {id:"jahid", name:"J_A_H_I_D",        color:"#fcd34d"},
+  {id:"junaid",name:"Junaid evan",      color:"#93c5fd"},
+  {id:"ove",   name:"OVE",              color:"#fca5a5"},
+  {id:"rasel", name:"Rasel vai",        color:"#5eead4"},
+  {id:"rafi",  name:"@rafi559x",        color:"#f0abfc"},
+];
+let SALES = {};
+let current = null;
+const openIds = new Set();
+
+const fmtDate = d => new Date(d+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+const money = n => "৳" + (Number(n)||0).toLocaleString("en-IN");
+const initial = n => (n.replace(/[^A-Za-z]/g,'').slice(0,1) || '?').toUpperCase();
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const todayKey = () => new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Dhaka"});
+
+function allDates(){
+  const set = new Set(Object.keys(SALES).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)));
+  set.add(todayKey());
+  return [...set].sort().reverse();
+}
+
+function render(){
+  const dates = allDates();
+  if (!current || !dates.includes(current)) {
+    current = SALES[todayKey()] ? todayKey() : dates[0];
+  }
+  document.getElementById("dates").innerHTML = dates.map(d =>
+    `<button class="date-btn ${d===current?'active':''}" onclick="pick('${d}')">${fmtDate(d)}</button>`).join("");
+  const day = SALES[current] || {};
+  const rows = WORKERS.map(w=>{
+    const sales = Array.isArray(day[w.id]) ? day[w.id] : [];
+    return {...w, sales, total: sales.reduce((s,x)=>s+(Number(x.amount)||0),0), count: sales.length};
+  }).sort((a,b)=> b.total-a.total || b.count-a.count);
+  const max = Math.max(1, ...rows.map(r=>r.total));
+  const totalLinks = rows.reduce((s,r)=>s+r.count,0);
+  document.getElementById("heroLbl").textContent =
+    current === todayKey() ? "আজকের মোট সেল" : fmtDate(current) + " · মোট সেল";
+  document.getElementById("heroNum").textContent = money(rows.reduce((s,r)=>s+r.total,0));
+  document.getElementById("heroMeta").textContent =
+    `${fmtDate(current)} · মোট ${totalLinks} টা লিংক · টপ সেলার ${rows[0].total>0 ? rows[0].name : '—'}`;
+  const top = rows.slice(0,3);
+  const order = [top[1], top[0], top[2]];
+  const medals = ["#2","#1","#3"];
+  document.getElementById("podium").innerHTML = order.map((r,i)=> r ? `
+    <div class="pod ${i===1?'first':''}">
+      <div class="medal">${medals[i]}</div>
+      ${i===1 ? '<div class="crown">👑</div>' : ''}
+      <div class="avatar" style="background:${r.color}">${initial(r.name)}</div>
+      <div class="name">${esc(r.name)}</div>
+      <div class="taka">${money(r.total)}</div>
+      <div class="links">${r.count} টা লিংক</div>
+    </div>` : '<div></div>').join("");
+  document.getElementById("list").innerHTML = rows.map((r,i)=>`
+    <article class="worker ${openIds.has(r.id)?'open':''}" onclick="toggleCard('${r.id}', this)">
+      <div class="row">
+        <div class="rank">${i+1}</div>
+        <div class="avatar" style="background:${r.color}">${initial(r.name)}</div>
+        <div class="who">
+          <div class="name">${esc(r.name)}</div>
+          <div class="meta">${r.count} টা লিংক</div>
+        </div>
+        <div class="amount">
+          <div class="taka">${money(r.total)}</div>
+          <div class="links">আজকের সেল</div>
+        </div>
+      </div>
+      <div class="bar"><i style="width:${Math.round(r.total/max*100)}%"></i></div>
+      <div class="details"><div class="details-inner">
+        ${r.sales.length ? r.sales.map(s=>`
+          <div class="sale">
+            <a href="${esc(s.link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(String(s.link||"").replace('https://',''))}</a>
+            <span class="time">${esc(s.time)}</span>
+            <span class="amt">${money(s.amount)}</span>
+          </div>`).join("") : `<div class="empty">এই তারিখে কোনো সেল নেই</div>`}
+      </div></div>
+    </article>`).join("");
+}
+function pick(d){ current=d; render(); }
+function toggleCard(id, el){
+  el.classList.toggle('open');
+  el.classList.contains('open') ? openIds.add(id) : openIds.delete(id);
+}
+
+async function loadSales(){
+  try {
+    const res = await fetch("sales.json", {cache:"no-store"});
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    SALES = (data && typeof data === "object" && !Array.isArray(data)) ? data : {};
+  } catch (e) {
+    // Keep whatever we already have (zeros on first load) — never an error page.
+    if (!SALES || typeof SALES !== "object") SALES = {};
+  }
+  render();
+}
+render();
+loadSales();
+setInterval(loadSales, 60000);
+</script>
+</body>
+</html>
