@@ -58,8 +58,20 @@ h2{font-size:16px;font-weight:600;margin:26px 4px 12px;display:flex;align-items:
 .pod em{font:700 14px Inter,'Hind Siliguri',sans-serif;font-style:normal}
 .r1 em{color:var(--gold)}.r2 em{color:var(--silver)}.r3 em{color:var(--bronze)}
 .list{padding:6px}
-.row{display:flex;align-items:center;gap:12px;padding:12px 10px;border-radius:16px}
-.row+.row{border-top:1px solid var(--line)}
+.seller{border-radius:16px}
+.seller+.seller{border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:12px;padding:12px 10px;border-radius:16px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.chev{flex:none;color:var(--muted);font-size:13px;transition:transform .3s ease}
+.seller.open .chev{transform:rotate(180deg)}
+.details{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.seller.open .details{max-height:520px}
+.details-inner{margin:0 10px 12px;border-top:1px dashed var(--line);padding-top:6px}
+.sale{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;font-size:13px}
+.sale a{color:var(--a);text-decoration:none;word-break:break-all;font-weight:600}
+.sale .amt{font:700 13px Inter,'Hind Siliguri',sans-serif;flex:none;color:var(--a)}
+.sale .time{color:var(--muted);font-size:11.5px;flex:none}
+.empty{color:var(--muted);font-size:13px;text-align:center;padding:10px 0 4px}
+.pod{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .rank{width:22px;text-align:center;font:700 13px Inter,sans-serif;color:var(--muted)}
 .row .av{margin:0;width:40px;height:40px;font-size:16px;flex:none}
 .info{flex:1;min-width:0}
@@ -121,7 +133,7 @@ var WORKERS=[
   {id:"jishan",name:"Jishan",color:"#a3e635"}
 ];
 var GOAL=60000, START=9, END=23;
-var SALES={}, cur;
+var SALES={}, cur, openId=null;
 function ymd(d){return d.toLocaleDateString("en-CA",{timeZone:"Asia/Dhaka"})}
 function parse(k){var p=k.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
 function isToday(k){return k===ymd(new Date())}
@@ -133,7 +145,7 @@ function dataFor(k){
   return WORKERS.map(function(w){
     var sales=Array.isArray(day[w.id])?day[w.id]:[];
     var total=sales.reduce(function(s,x){return s+(Number(x&&x.amount)||0)},0);
-    return {id:w.id,name:w.name,color:w.color,amount:total,count:sales.length};
+    return {id:w.id,name:w.name,color:w.color,amount:total,count:sales.length,sales:sales};
   });
 }
 var bn=function(n){return Number(n).toLocaleString('bn-BD')};
@@ -158,15 +170,29 @@ function render(){
 
   var medals=["🥇","🥈","🥉"],order=[1,0,2],ph='';
   order.forEach(function(i){var x=s[i];if(!x)return;
-    ph+='<div class="card pod r'+(i+1)+'"><div class="av" style="background:'+x.color+'">'+initial(x.name)+
+    ph+='<div class="card pod r'+(i+1)+'" onclick="toggleSeller(\''+x.id+'\',true)"><div class="av" style="background:'+x.color+'">'+initial(x.name)+
         '<span class="medal">'+medals[i]+'</span></div><b>'+esc(x.name)+'</b><em>৳'+bn(x.amount)+'</em></div>'});
   $('podium').innerHTML=ph;
 
   $('list').innerHTML=s.map(function(x,i){
-    return '<div class="row"><div class="rank">'+bn(i+1)+'</div><div class="av" style="background:'+x.color+'">'+initial(x.name)+
+    var det=x.sales.length?x.sales.map(function(sa){
+      return '<div class="sale"><a href="'+esc(sa.link)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+
+        esc(String(sa.link||"").replace("https://",""))+'</a><span class="time">'+esc(sa.time)+
+        '</span><span class="amt">৳'+bn(Number(sa.amount)||0)+'</span></div>'}).join("")
+      :'<div class="empty">এই তারিখে কোনো সেল নেই</div>';
+    return '<div class="seller'+(openId===x.id?' open':'')+'" id="seller-'+x.id+'">'+
+      '<div class="row" onclick="toggleSeller(\''+x.id+'\')"><div class="rank">'+bn(i+1)+'</div><div class="av" style="background:'+x.color+'">'+initial(x.name)+
       '</div><div class="info"><b><span>'+esc(x.name)+'</span><em>৳'+bn(x.amount)+'</em></b><div class="bar"><span class="fill" data-w="'+
-      (x.amount/max*100)+'"></span></div></div></div>'}).join('');
+      (x.amount/max*100)+'"></span></div></div><div class="chev">▾</div></div>'+
+      '<div class="details"><div class="details-inner">'+det+'</div></div></div>'}).join('');
   setTimeout(function(){document.querySelectorAll('.fill').forEach(function(f){f.style.width=f.dataset.w+'%'})},120);
+}
+function toggleSeller(id,scroll){
+  openId=(openId===id)?null:id;
+  document.querySelectorAll('.seller').forEach(function(el){
+    el.classList.toggle('open',el.id==='seller-'+openId)});
+  if(scroll&&openId){var el=$('seller-'+openId);
+    if(el)el.scrollIntoView({behavior:'smooth',block:'center'})}
 }
 function go(k){
   var t=ymd(new Date());if(k>t)k=t;cur=k;
