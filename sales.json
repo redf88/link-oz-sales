@@ -1,5 +1,32 @@
 {
   "2026-12-20": {
+    "rafi": [
+      {
+        "link": "https://vt.tiktok.com/ZSGgbsDjn/",
+        "amount": 125,
+        "time": "9:56 am"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZSGgbgcNE/",
+        "amount": 220,
+        "time": "9:57 am"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZSGggh4aV/",
+        "amount": 220,
+        "time": "9:57 am"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZSGggo191/",
+        "amount": 75,
+        "time": "10:04 am"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZSGgnuyd7/",
+        "amount": 75,
+        "time": "10:43 am"
+      }
+    ],
     "jishan": [
       {
         "link": "https://vt.tiktok.com/ZSGgCCcSS/",
@@ -63,18 +90,18 @@
         "time": "10:38 am"
       }
     ],
-    "rafi": [
-      {
-        "link": "https://vt.tiktok.com/ZSGgnuyd7/",
-        "amount": 75,
-        "time": "10:43 am"
-      }
-    ],
     "rasel": [
       {
         "link": "https://vt.tiktok.com/ZSGgGf1FG/",
         "amount": 70,
         "time": "10:20 am"
+      }
+    ],
+    "farhan": [
+      {
+        "link": "https://vt.tiktok.com/ZSGgQQ15A/",
+        "amount": 70,
+        "time": "9:13 am"
       }
     ]
   }
