@@ -180,7 +180,7 @@ function render(){
         '</span><span class="amt">৳'+bn(Number(sa.amount)||0)+'</span></div>'}).join("")
       :'<div class="empty">এই দিনে কোনো সেল হয়নি</div>';
     return '<div class="seller'+(openId===x.id?' open':'')+'" id="seller-'+x.id+'">'+
-      '<div class="row" onclick="toggleSeller(\''+x.id+'\')"><div class="rank">'+bn(i+1)+'</div><div class="av" style="background:'+x.color+'">'+initial(x.name)+
+      '<div class="row" onclick="toggleSeller(\''+x.id+'\')"><div class="rank">'+bn(i+1)+'</div><div class="av" style="background:'+x.color+'">'+initial(x.name)+avatarImg(x)+
       '</div><div class="info"><b><span>'+esc(x.name)+'</span><em>৳'+bn(x.amount)+'</em></b><div class="bar"><span class="fill" data-w="'+
       (x.amount/max*100)+'"></span></div></div><div class="chev">▾</div></div>'+
       '<div class="details"><div class="details-inner">'+det+'</div></div></div>'}).join('');
