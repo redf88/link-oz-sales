@@ -1,209 +1,198 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>লিংক-ওজ · দৈনিক সেল</title>
+<meta name="claude:search" content="A Bengali daily sales dashboard for Link-OZ. Shows today's total sales in taka, a top 3 sellers podium and a ranked list of every seller with progress bars. Dark glassy fintech look with teal and violet gradients, also known as a sales leaderboard.">
 <meta name="theme-color" content="#070d1a">
-<title>Link-OZ · Daily Sales</title>
 <link rel="icon" href="logo.jpg" type="image/jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@500;700;800&display=swap">
 <style>
-  :root{
-    color-scheme:dark;
-    --blue:#3b82f6; --blue-deep:#0066ff; --sky:#38bdf8; --silver:#94a3b8;
-    --ink:#f1f5f9; --muted:#94a3b8; --line:rgba(148,163,184,.16); --bg:#070d1a; --card:#0e1626;
-    --gold:#f5b301; --green:#4ade80; --radius:20px;
-    --shadow:0 8px 28px rgba(0,0,0,.45), 0 1px 3px rgba(0,0,0,.4);
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#070d1a;--bg2:#0d1730;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.1);
+  --text:#eef3ff;--muted:#8d9bbd;--a:#2dd4bf;--b:#818cf8;--gold:#fbbf24;--silver:#cbd5e1;--bronze:#f59e0b;
+  --glow1:rgba(45,212,191,.22);--glow2:rgba(129,140,248,.25);
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){
+    --bg:#f3f6fd;--bg2:#e6ecfb;--card:rgba(255,255,255,.8);--line:rgba(20,30,70,.1);
+    --text:#0f1a3a;--muted:#5b688a;--a:#0d9488;--b:#4f46e5;--gold:#d97706;--silver:#64748b;--bronze:#b45309;
+    --glow1:rgba(13,148,136,.15);--glow2:rgba(79,70,229,.15);
   }
-  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{background:radial-gradient(120% 60% at 50% -10%, rgba(0,102,255,.14), transparent 60%),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;max-width:560px;margin:0 auto;padding:0 14px 44px;min-height:100vh}
-  .hero{margin:14px -14px 0;padding:22px 18px 58px;background:
-      radial-gradient(120% 160% at 85% -20%, rgba(56,189,248,.5), transparent 55%),
-      radial-gradient(90% 140% at 0% 0%, rgba(255,255,255,.14), transparent 50%),
-      linear-gradient(140deg,#003a8c 0%,#0057e7 50%,#0077ff 100%);
-    border-radius:0 0 30px 30px;color:#fff;position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(0,60,180,.35)}
-  .hero::after{content:"";position:absolute;right:-46px;bottom:-70px;width:190px;height:190px;border-radius:50%;border:26px solid rgba(255,255,255,.10)}
-  .brand{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
-  .logo-img{height:44px;width:auto;background:#fff;border-radius:12px;padding:4px 10px;object-fit:contain;box-shadow:0 4px 14px rgba(0,30,80,.25)}
-  .brand h1{font-size:19px;font-weight:800;letter-spacing:.2px}
-  .brand .sub{font-size:12px;opacity:.85;margin-top:1px}
-  .hero-total{margin-top:20px;position:relative;z-index:1}
-  .hero-total .lbl{font-size:12px;opacity:.85;text-transform:uppercase;letter-spacing:1.2px}
-  .hero-total .num{font-size:42px;font-weight:900;line-height:1.1;letter-spacing:-.5px}
-  .hero-total .meta{font-size:13px;opacity:.9;margin-top:2px}
-  .dates{display:flex;gap:8px;margin:-34px 0 16px;position:relative;z-index:2;overflow-x:auto;padding:4px 2px;scrollbar-width:none}
-  .dates::-webkit-scrollbar{display:none}
-  .date-btn{flex:none;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:var(--shadow)}
-  .date-btn.active{background:linear-gradient(135deg,#0066ff,#0090ff);border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(0,102,255,.45)}
-  .podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;align-items:end;margin:6px 0 20px}
-  .pod{background:linear-gradient(180deg,#111c30,var(--card));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 8px 14px;text-align:center;position:relative}
-  .pod.first{padding-top:22px;border-color:rgba(245,179,1,.55);background:linear-gradient(180deg,rgba(245,179,1,.16),#141a26 70%);box-shadow:0 10px 32px rgba(245,179,1,.14),var(--shadow)}
-  .pod .crown{font-size:20px;line-height:1}
-  .pod .avatar{width:52px;height:52px;border-radius:50%;margin:8px auto 8px;display:grid;place-items:center;font-weight:900;font-size:19px;color:#0f1c2e;border:3px solid rgba(255,255,255,.14);box-shadow:0 4px 12px rgba(0,0,0,.45)}
-  .pod.first .avatar{width:62px;height:62px;font-size:23px;border-color:rgba(245,179,1,.8)}
-  .pod .name{font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .pod .taka{font-weight:900;color:var(--sky);font-size:16px;margin-top:3px}
-  .pod.first .taka{font-size:19px;color:var(--gold)}
-  .pod .links{font-size:11px;color:var(--muted);margin-top:2px}
-  .pod .medal{position:absolute;top:10px;left:10px;font-size:11px;font-weight:900;color:var(--silver)}
-  .pod.first .medal{color:var(--gold)}
-  .section-title{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1.4px;margin:4px 2px 10px}
-  .worker{background:linear-gradient(180deg,#101a2c,var(--card));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;margin-bottom:10px;cursor:pointer}
-  .row{display:flex;align-items:center;gap:12px}
-  .rank{flex:none;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;background:rgba(148,163,184,.14);color:var(--muted)}
-  .avatar{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:900;font-size:16px;color:#0f1c2e}
-  .who{flex:1;min-width:0}
-  .name{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .meta{color:var(--muted);font-size:12px;margin-top:2px}
-  .amount{text-align:right;flex:none}
-  .amount .taka{font-size:17px;font-weight:900;color:var(--green)}
-  .amount .links{font-size:11px;color:var(--muted);margin-top:2px}
-  .bar{height:6px;background:rgba(148,163,184,.16);border-radius:99px;margin-top:12px;overflow:hidden}
-  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#0066ff,var(--sky));transition:width .5s ease}
-  .details{max-height:0;overflow:hidden;transition:max-height .35s ease}
-  .worker.open .details{max-height:420px}
-  .details-inner{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
-  .sale{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;font-size:13px}
-  .sale a{color:var(--sky);text-decoration:none;word-break:break-all;font-weight:600}
-  .sale .amt{font-weight:800;flex:none;color:var(--green)}
-  .sale .time{color:var(--muted);font-size:11px;flex:none}
-  .empty{color:var(--muted);font-size:13px;text-align:center;padding:8px 0}
-  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:28px;line-height:1.8}
-  footer b{color:var(--sky)}
+}
+:root[data-theme="dark"]{}
+*{box-sizing:border-box;margin:0}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{min-height:100%;background:var(--bg);color:var(--text);font-family:'Hind Siliguri','Inter',system-ui,sans-serif;
+  background-image:radial-gradient(600px 400px at 10% -5%,var(--glow1),transparent 60%),radial-gradient(600px 450px at 100% 10%,var(--glow2),transparent 60%);
+  background-attachment:fixed;-webkit-font-smoothing:antialiased}
+.wrap{max-width:520px;margin:0 auto;padding:20px 16px 36px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.logo{width:46px;height:46px;border-radius:14px;object-fit:contain;background:#fff;padding:3px;box-shadow:0 8px 24px var(--glow2)}
+h1{font-size:22px;font-weight:700;letter-spacing:-.2px}
+.sub{font-size:13px;color:var(--muted)}
+.live{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--a);padding:6px 10px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--a);animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.25;transform:scale(.7)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hero{padding:22px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));opacity:.18;filter:blur(8px)}
+.lbl{font-size:14px;color:var(--muted)}
+.total{font:700 46px/1.15 'Hind Siliguri',Inter,sans-serif;margin:6px 0 14px;letter-spacing:-1px;
+  background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar span{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--a),var(--b));transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:8px}
+h2{font-size:16px;font-weight:600;margin:26px 4px 12px;display:flex;align-items:center;gap:8px}
+.podium{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:10px;align-items:end}
+.pod{padding:14px 8px 12px;text-align:center}
+.pod.r1{padding-top:20px;border-color:color-mix(in srgb,var(--gold) 45%,transparent);box-shadow:0 10px 30px color-mix(in srgb,var(--gold) 18%,transparent)}
+.av{width:46px;height:46px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;color:#fff;position:relative}
+.r1 .av{width:54px;height:54px;font-size:21px}
+.medal{position:absolute;right:-6px;bottom:-4px;font-size:16px}
+.pod b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pod em{font:700 14px Inter,'Hind Siliguri',sans-serif;font-style:normal}
+.r1 em{color:var(--gold)}.r2 em{color:var(--silver)}.r3 em{color:var(--bronze)}
+.list{padding:6px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 10px;border-radius:16px}
+.row+.row{border-top:1px solid var(--line)}
+.rank{width:22px;text-align:center;font:700 13px Inter,sans-serif;color:var(--muted)}
+.row .av{margin:0;width:40px;height:40px;font-size:16px;flex:none}
+.info{flex:1;min-width:0}
+.info b{font-size:15px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.info b em{font:700 14px Inter,'Hind Siliguri',sans-serif;font-style:normal}
+.info .bar{height:6px;margin-top:7px}
+footer{text-align:center;font-size:12.5px;color:var(--muted);margin-top:28px;line-height:1.7}
+footer b{color:var(--text)}
+.demo{font-size:11.5px;text-align:center;color:var(--muted);margin-top:14px}
+.datebar{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.datebar button{width:44px;height:44px;flex:none;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:22px;line-height:1;cursor:pointer;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.datebar button:disabled{opacity:.3;cursor:default}
+.dpick{flex:1;position:relative;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;justify-content:center;align-items:center;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.dpick span{font-size:14.5px;font-weight:600;line-height:1.2}
+.dpick small{font-size:11px;color:var(--a);line-height:1.2}
+.dpick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.todaybtn{display:none;margin:-4px auto 14px;font:500 12.5px 'Hind Siliguri',sans-serif;color:var(--a);background:none;border:1px solid var(--line);border-radius:99px;padding:5px 14px;cursor:pointer}
+#list:empty::before{content:"এই দিনের কোনো হিসাব নেই";display:block;padding:24px;text-align:center;color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="brand">
-    <img class="logo-img" src="logo.jpg" alt="Link-OZ logo">
-    <div>
-      <h1>Daily Sales</h1>
-      <div class="sub">প্রতিদিনের হিসাব · সকাল ৯টা – রাত ১১টা</div>
-    </div>
+<div class="wrap">
+  <header>
+    <img class="logo" src="logo.jpg" alt="Link-OZ logo">
+    <div><h1>দৈনিক সেল</h1><div class="sub">প্রতিদিনের হিসাব · সকাল ৯টা – রাত ১১টা</div></div>
+    <div class="live"><i></i>লাইভ</div>
+  </header>
+
+  <div class="datebar">
+    <button id="prev" aria-label="আগের দিন">‹</button>
+    <label class="dpick"><span id="dlabel"></span><small id="dsub"></small><input type="date" id="dp"></label>
+    <button id="next" aria-label="পরের দিন">›</button>
   </div>
-  <div class="hero-total">
+  <button class="todaybtn" id="todaybtn">আজকে ফিরুন</button>
+
+  <section class="card hero">
     <div class="lbl" id="heroLbl">আজকের মোট সেল</div>
-    <div class="num" id="heroNum">৳0</div>
-    <div class="meta" id="heroMeta"></div>
-  </div>
-</header>
+    <div class="total" id="total">৳০</div>
+    <div class="bar"><span id="dayBar"></span></div>
+    <div class="meta"><span id="dayTxt"></span><span id="cnt"></span></div>
+  </section>
 
-<nav class="dates" id="dates"></nav>
+  <h2>🏆 টপ ৩ সেলার</h2>
+  <section class="podium" id="podium"></section>
 
-<div class="section-title">🏆 টপ ৩ সেলার</div>
-<section class="podium" id="podium"></section>
+  <h2>সবার হিসাব</h2>
+  <section class="card list" id="list"></section>
 
-<div class="section-title">সবার হিসাব</div>
-<main id="list"></main>
-
-<footer>হিসাব অটোমেটিক আপডেট হয় গ্রুপ থেকে<br><b>Link-OZ</b> · RBJ</footer>
+  <footer>হিসাব অটোমেটিক আপডেট হয় গ্রুপ থেকে<br><b>লিংক-ওজ</b> · RBJ</footer>
+</div>
 
 <script>
-const WORKERS = [
-  {id:"rbj",   name:"RBJ",              color:"#f5c451"},
-  {id:"rabbi", name:"Rabbi",            color:"#7dd3fc"},
-  {id:"arif",  name:"arifhossain343592",color:"#c4b5fd"},
-  {id:"bins",  name:"Bin's",            color:"#f9a8d4"},
-  {id:"farhan",name:"Farhan",           color:"#6ee7b7"},
-  {id:"jahid", name:"J_A_H_I_D",        color:"#fcd34d"},
-  {id:"junaid",name:"Junaid evan",      color:"#93c5fd"},
-  {id:"ove",   name:"OVE",              color:"#fca5a5"},
-  {id:"rasel", name:"Rasel vai",        color:"#5eead4"},
-  {id:"rafi",  name:"@rafi559x",        color:"#f0abfc"},
-  {id:"jishan",name:"Jishan",           color:"#a3e635"},
+var WORKERS=[
+  {id:"rbj",name:"RBJ",color:"#f5c451"},{id:"rabbi",name:"Rabbi",color:"#7dd3fc"},
+  {id:"arif",name:"arifhossain343592",color:"#c4b5fd"},{id:"bins",name:"Bin's",color:"#f9a8d4"},
+  {id:"farhan",name:"Farhan",color:"#6ee7b7"},{id:"jahid",name:"J_A_H_I_D",color:"#fcd34d"},
+  {id:"junaid",name:"Junaid evan",color:"#93c5fd"},{id:"ove",name:"OVE",color:"#fca5a5"},
+  {id:"rasel",name:"Rasel vai",color:"#5eead4"},{id:"rafi",name:"@rafi559x",color:"#f0abfc"},
+  {id:"jishan",name:"Jishan",color:"#a3e635"}
 ];
-let SALES = {};
-let current = null;
-const openIds = new Set();
-
-const fmtDate = d => new Date(d+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"});
-const money = n => "৳" + (Number(n)||0).toLocaleString("en-IN");
-const initial = n => (n.replace(/[^A-Za-z]/g,'').slice(0,1) || '?').toUpperCase();
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const todayKey = () => new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Dhaka"});
-
-function allDates(){
-  const set = new Set(Object.keys(SALES).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)));
-  set.add(todayKey());
-  return [...set].sort().reverse();
+var GOAL=60000, START=9, END=23;
+var SALES={}, cur;
+function ymd(d){return d.toLocaleDateString("en-CA",{timeZone:"Asia/Dhaka"})}
+function parse(k){var p=k.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function isToday(k){return k===ymd(new Date())}
+function shift(k,n){var d=parse(k);d.setDate(d.getDate()+n);var m=d.getMonth()+1,x=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(x<10?'0':'')+x}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function initial(n){var m=String(n).replace(/[^A-Za-z]/g,'');return (m.slice(0,1)||'?').toUpperCase()}
+function dataFor(k){
+  var day=(SALES&&typeof SALES[k]==="object"&&SALES[k])?SALES[k]:{};
+  return WORKERS.map(function(w){
+    var sales=Array.isArray(day[w.id])?day[w.id]:[];
+    var total=sales.reduce(function(s,x){return s+(Number(x&&x.amount)||0)},0);
+    return {id:w.id,name:w.name,color:w.color,amount:total,count:sales.length};
+  });
 }
+var bn=function(n){return Number(n).toLocaleString('bn-BD')};
+var $=function(i){return document.getElementById(i)};
 
 function render(){
-  const dates = allDates();
-  if (!current || !dates.includes(current)) {
-    current = SALES[todayKey()] ? todayKey() : dates[0];
-  }
-  document.getElementById("dates").innerHTML = dates.map(d =>
-    `<button class="date-btn ${d===current?'active':''}" onclick="pick('${d}')">${fmtDate(d)}</button>`).join("");
-  const day = SALES[current] || {};
-  const rows = WORKERS.map(w=>{
-    const sales = Array.isArray(day[w.id]) ? day[w.id] : [];
-    return {...w, sales, total: sales.reduce((s,x)=>s+(Number(x.amount)||0),0), count: sales.length};
-  }).sort((a,b)=> b.total-a.total || b.count-a.count);
-  const max = Math.max(1, ...rows.map(r=>r.total));
-  const totalLinks = rows.reduce((s,r)=>s+r.count,0);
-  document.getElementById("heroLbl").textContent =
-    current === todayKey() ? "আজকের মোট সেল" : fmtDate(current) + " · মোট সেল";
-  document.getElementById("heroNum").textContent = money(rows.reduce((s,r)=>s+r.total,0));
-  document.getElementById("heroMeta").textContent =
-    `${fmtDate(current)} · মোট ${totalLinks} টা লিংক · টপ সেলার ${rows[0].total>0 ? rows[0].name : '—'}`;
-  const top = rows.slice(0,3);
-  const order = [top[1], top[0], top[2]];
-  const medals = ["#2","#1","#3"];
-  document.getElementById("podium").innerHTML = order.map((r,i)=> r ? `
-    <div class="pod ${i===1?'first':''}">
-      <div class="medal">${medals[i]}</div>
-      ${i===1 ? '<div class="crown">👑</div>' : ''}
-      <div class="avatar" style="background:${r.color}">${initial(r.name)}</div>
-      <div class="name">${esc(r.name)}</div>
-      <div class="taka">${money(r.total)}</div>
-      <div class="links">${r.count} টা লিংক</div>
-    </div>` : '<div></div>').join("");
-  document.getElementById("list").innerHTML = rows.map((r,i)=>`
-    <article class="worker ${openIds.has(r.id)?'open':''}" onclick="toggleCard('${r.id}', this)">
-      <div class="row">
-        <div class="rank">${i+1}</div>
-        <div class="avatar" style="background:${r.color}">${initial(r.name)}</div>
-        <div class="who">
-          <div class="name">${esc(r.name)}</div>
-          <div class="meta">${r.count} টা লিংক</div>
-        </div>
-        <div class="amount">
-          <div class="taka">${money(r.total)}</div>
-          <div class="links">আজকের সেল</div>
-        </div>
-      </div>
-      <div class="bar"><i style="width:${Math.round(r.total/max*100)}%"></i></div>
-      <div class="details"><div class="details-inner">
-        ${r.sales.length ? r.sales.map(s=>`
-          <div class="sale">
-            <a href="${esc(s.link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(String(s.link||"").replace('https://',''))}</a>
-            <span class="time">${esc(s.time)}</span>
-            <span class="amt">${money(s.amount)}</span>
-          </div>`).join("") : `<div class="empty">এই তারিখে কোনো সেল নেই</div>`}
-      </div></div>
-    </article>`).join("");
-}
-function pick(d){ current=d; render(); }
-function toggleCard(id, el){
-  el.classList.toggle('open');
-  el.classList.contains('open') ? openIds.add(id) : openIds.delete(id);
-}
+  var s=dataFor(cur).sort(function(a,b){return b.amount-a.amount||b.count-a.count});
+  var sum=s.reduce(function(t,x){return t+x.amount},0);
+  var links=s.reduce(function(t,x){return t+x.count},0);
+  var max=s.length&&s[0].amount?s[0].amount:1;
+  var t0=performance.now();
+  (function tick(t){var k=Math.min((t-t0)/1000,1),e=1-Math.pow(1-k,3);
+    $('total').textContent='৳'+bn(Math.round(sum*e));if(k<1)requestAnimationFrame(tick)})(t0);
+  $('cnt').textContent=bn(links)+' টা লিংক · '+bn(s.length)+' জন সেলার';
+  var now=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Dhaka"}));
+  var h=now.getHours()+now.getMinutes()/60;
+  var day=isToday(cur)?Math.max(0,Math.min(1,(h-START)/(END-START))):1;
+  $('heroLbl').textContent=isToday(cur)?'আজকের মোট সেল':'এই দিনের মোট সেল';
+  $('dayTxt').textContent=day>=1?'দিন সম্পূর্ণ':'দিনের '+bn(Math.round(day*100))+'% সময় পার';
+  var pct=Math.min(1,sum/GOAL);
+  setTimeout(function(){$('dayBar').style.width=Math.max(pct*100,3)+'%'},80);
 
-async function loadSales(){
-  try {
-    const res = await fetch("sales.json", {cache:"no-store"});
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const data = await res.json();
-    SALES = (data && typeof data === "object" && !Array.isArray(data)) ? data : {};
-  } catch (e) {
-    // Keep whatever we already have (zeros on first load) — never an error page.
-    if (!SALES || typeof SALES !== "object") SALES = {};
-  }
+  var medals=["🥇","🥈","🥉"],order=[1,0,2],ph='';
+  order.forEach(function(i){var x=s[i];if(!x)return;
+    ph+='<div class="card pod r'+(i+1)+'"><div class="av" style="background:'+x.color+'">'+initial(x.name)+
+        '<span class="medal">'+medals[i]+'</span></div><b>'+esc(x.name)+'</b><em>৳'+bn(x.amount)+'</em></div>'});
+  $('podium').innerHTML=ph;
+
+  $('list').innerHTML=s.map(function(x,i){
+    return '<div class="row"><div class="rank">'+bn(i+1)+'</div><div class="av" style="background:'+x.color+'">'+initial(x.name)+
+      '</div><div class="info"><b><span>'+esc(x.name)+'</span><em>৳'+bn(x.amount)+'</em></b><div class="bar"><span class="fill" data-w="'+
+      (x.amount/max*100)+'"></span></div></div></div>'}).join('');
+  setTimeout(function(){document.querySelectorAll('.fill').forEach(function(f){f.style.width=f.dataset.w+'%'})},120);
+}
+function go(k){
+  var t=ymd(new Date());if(k>t)k=t;cur=k;
+  $('dp').value=k;$('dp').max=t;
+  $('dlabel').textContent=parse(k).toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('dsub').textContent=isToday(k)?'আজ':'তারিখ বদলাতে ট্যাপ করুন';
+  $('next').disabled=k>=t;
+  $('todaybtn').style.display=isToday(k)?'none':'block';
+  document.querySelector('.live').style.visibility=isToday(k)?'visible':'hidden';
   render();
 }
-render();
+$('prev').onclick=function(){go(shift(cur,-1))};
+$('next').onclick=function(){go(shift(cur,1))};
+$('todaybtn').onclick=function(){go(ymd(new Date()))};
+$('dp').onchange=function(){if(this.value)go(this.value)};
+function loadSales(){
+  fetch("sales.json",{cache:"no-store"}).then(function(r){
+    if(!r.ok)throw new Error("HTTP "+r.status);return r.json();
+  }).then(function(d){
+    SALES=(d&&typeof d==="object"&&!Array.isArray(d))?d:{};
+    render();
+  }).catch(function(){render()});
+}
+go(ymd(new Date()));
 loadSales();
-setInterval(loadSales, 60000);
+setInterval(loadSales,60000);
 </script>
 </body>
 </html>
