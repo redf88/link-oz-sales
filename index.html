@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>লিংক-ওজ · দৈনিক সেল</title>
+<title>লিংক-ওজ · প্রতিদিনের হিসাব</title>
 <meta name="claude:search" content="A Bengali daily sales dashboard for Link-OZ. Shows today's total sales in taka, a top 3 sellers podium and a ranked list of every seller with progress bars. Dark glassy fintech look with teal and violet gradients, also known as a sales leaderboard.">
 <meta name="theme-color" content="#070d1a">
 <link rel="icon" href="logo.jpg" type="image/jpeg">
@@ -89,14 +89,14 @@ footer b{color:var(--text)}
 .dpick small{font-size:11px;color:var(--a);line-height:1.2}
 .dpick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .todaybtn{display:none;margin:-4px auto 14px;font:500 12.5px 'Hind Siliguri',sans-serif;color:var(--a);background:none;border:1px solid var(--line);border-radius:99px;padding:5px 14px;cursor:pointer}
-#list:empty::before{content:"এই দিনের কোনো হিসাব নেই";display:block;padding:24px;text-align:center;color:var(--muted);font-size:14px}
+#list:empty::before{content:"এই দিনে কোনো হিসাব নেই";display:block;padding:24px;text-align:center;color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <img class="logo" src="logo.jpg" alt="Link-OZ logo">
-    <div><h1>দৈনিক সেল</h1><div class="sub">প্রতিদিনের হিসাব · সকাল ৯টা – রাত ১১টা</div></div>
+    <div><h1>প্রতিদিনের সেল</h1><div class="sub">প্রতিদিনের হিসাব · সকাল ৯টা – রাত ১১টা</div></div>
     <div class="live"><i></i>লাইভ</div>
   </header>
 
@@ -105,7 +105,7 @@ footer b{color:var(--text)}
     <label class="dpick"><span id="dlabel"></span><small id="dsub"></small><input type="date" id="dp"></label>
     <button id="next" aria-label="পরের দিন">›</button>
   </div>
-  <button class="todaybtn" id="todaybtn">আজকে ফিরুন</button>
+  <button class="todaybtn" id="todaybtn">আজকের তারিখে যান</button>
 
   <section class="card hero">
     <div class="lbl" id="heroLbl">আজকের মোট সেল</div>
@@ -114,13 +114,13 @@ footer b{color:var(--text)}
     <div class="meta"><span id="dayTxt"></span><span id="cnt"></span></div>
   </section>
 
-  <h2>🏆 টপ ৩ সেলার</h2>
+  <h2>🏆 সেরা ৩ জন সেলার</h2>
   <section class="podium" id="podium"></section>
 
   <h2>সবার হিসাব</h2>
   <section class="card list" id="list"></section>
 
-  <footer>হিসাব অটোমেটিক আপডেট হয় গ্রুপ থেকে<br><b>লিংক-ওজ</b> · RBJ</footer>
+  <footer>গ্রুপ থেকে হিসাব নিজে নিজে আপডেট হয়<br><b>লিংক-ওজ</b> · RBJ</footer>
 </div>
 
 <script>
@@ -132,7 +132,7 @@ var WORKERS=[
   {id:"rasel",name:"Rasel vai",color:"#5eead4"},{id:"rafi",name:"@rafi559x",color:"#f0abfc"},
   {id:"jishan",name:"Jishan",color:"#a3e635"}
 ];
-var GOAL=60000, START=9, END=23;
+var GOAL=60000, START=9, END=23, MIN_DATE='2026-12-20';
 var SALES={}, cur, openId=null;
 function ymd(d){return d.toLocaleDateString("en-CA",{timeZone:"Asia/Dhaka"})}
 function parse(k){var p=k.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
@@ -159,12 +159,12 @@ function render(){
   var t0=performance.now();
   (function tick(t){var k=Math.min((t-t0)/1000,1),e=1-Math.pow(1-k,3);
     $('total').textContent='৳'+bn(Math.round(sum*e));if(k<1)requestAnimationFrame(tick)})(t0);
-  $('cnt').textContent=bn(links)+' টা লিংক · '+bn(s.length)+' জন সেলার';
+  $('cnt').textContent='মোট '+bn(links)+' টা লিংক';
   var now=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Dhaka"}));
   var h=now.getHours()+now.getMinutes()/60;
   var day=isToday(cur)?Math.max(0,Math.min(1,(h-START)/(END-START))):1;
-  $('heroLbl').textContent=isToday(cur)?'আজকের মোট সেল':'এই দিনের মোট সেল';
-  $('dayTxt').textContent=day>=1?'দিন সম্পূর্ণ':'দিনের '+bn(Math.round(day*100))+'% সময় পার';
+  $('heroLbl').textContent=isToday(cur)?'আজকের মোট সেল':'ওই দিনের মোট সেল';
+  $('dayTxt').textContent=day>=1?'দিন শেষ':'আজকের '+bn(Math.round(day*100))+'% সময় শেষ';
   var pct=Math.min(1,sum/GOAL);
   setTimeout(function(){$('dayBar').style.width=Math.max(pct*100,3)+'%'},80);
 
@@ -179,7 +179,7 @@ function render(){
       return '<div class="sale"><a href="'+esc(sa.link)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+
         esc(String(sa.link||"").replace("https://",""))+'</a><span class="time">'+esc(sa.time)+
         '</span><span class="amt">৳'+bn(Number(sa.amount)||0)+'</span></div>'}).join("")
-      :'<div class="empty">এই তারিখে কোনো সেল নেই</div>';
+      :'<div class="empty">এই দিনে কোনো সেল হয়নি</div>';
     return '<div class="seller'+(openId===x.id?' open':'')+'" id="seller-'+x.id+'">'+
       '<div class="row" onclick="toggleSeller(\''+x.id+'\')"><div class="rank">'+bn(i+1)+'</div><div class="av" style="background:'+x.color+'">'+initial(x.name)+
       '</div><div class="info"><b><span>'+esc(x.name)+'</span><em>৳'+bn(x.amount)+'</em></b><div class="bar"><span class="fill" data-w="'+
@@ -195,11 +195,11 @@ function toggleSeller(id,scroll){
     if(el)el.scrollIntoView({behavior:'smooth',block:'center'})}
 }
 function go(k){
-  var t=ymd(new Date());if(k>t)k=t;cur=k;
-  $('dp').value=k;$('dp').max=t;
+  var t=ymd(new Date());if(k>t)k=t;if(k<MIN_DATE)k=MIN_DATE;cur=k;
+  $('dp').value=k;$('dp').max=t;$('dp').min=MIN_DATE;
   $('dlabel').textContent=parse(k).toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  $('dsub').textContent=isToday(k)?'আজ':'তারিখ বদলাতে ট্যাপ করুন';
-  $('next').disabled=k>=t;
+  $('dsub').textContent=isToday(k)?'আজ':'তারিখ বদলাতে এখানে চাপ দিন';
+  $('next').disabled=k>=t;$('prev').disabled=k<=MIN_DATE;
   $('todaybtn').style.display=isToday(k)?'none':'block';
   document.querySelector('.live').style.visibility=isToday(k)?'visible':'hidden';
   render();
