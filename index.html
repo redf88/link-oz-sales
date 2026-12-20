@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>লিংক-ওজ · প্রতিদিনের হিসাব</title>
 <meta name="claude:search" content="A Bengali daily sales dashboard for Link-OZ. Shows today's total sales in taka, a top 3 sellers podium and a ranked list of every seller with progress bars. Dark glassy fintech look with teal and violet gradients, also known as a sales leaderboard.">
-<meta name="description" content="Link-OZ প্রতিদিনের সেলের হিসাব — সকাল ৯টা থেকে রাত ১১টা, লাইভ আপডেট।">
+<meta name="description" content="Link-OZ প্রতিদিনের সেলের হিসাব — সকাল 9টা থেকে রাত 11টা, লাইভ আপডেট।">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Link-OZ">
 <meta property="og:title" content="Link-OZ · প্রতিদিনের সেলের হিসাব">
@@ -109,7 +109,7 @@ footer b{color:var(--text)}
 <div class="wrap">
   <header>
     <img class="logo" src="logo.jpg" alt="Link-OZ logo">
-    <div><h1>প্রতিদিনের সেল</h1><div class="sub">প্রতিদিনের হিসাব · সকাল ৯টা – রাত ১১টা</div></div>
+    <div><h1>প্রতিদিনের সেল</h1><div class="sub">প্রতিদিনের হিসাব · সকাল 9টা – রাত 11টা</div></div>
     <div class="live"><i></i>লাইভ</div>
   </header>
 
@@ -161,7 +161,7 @@ function dataFor(k){
     return {id:w.id,name:w.name,color:w.color,amount:total,count:sales.length,sales:sales};
   });
 }
-var bn=function(n){return Number(n).toLocaleString('bn-BD')};
+var bn=function(n){return Number(n).toLocaleString('en-US')};
 var $=function(i){return document.getElementById(i)};
 
 function render(){
@@ -207,7 +207,7 @@ function toggleSeller(id,scroll){
 function go(k){
   var t=ymd(new Date());if(k>t)k=t;if(k<MIN_DATE)k=MIN_DATE;cur=k;
   $('dp').value=k;$('dp').max=t;$('dp').min=MIN_DATE;
-  $('dlabel').textContent=parse(k).toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('dlabel').textContent=parse(k).toLocaleDateString('bn-BD-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   $('dsub').textContent=isToday(k)?'আজ':'তারিখ বদলাতে এখানে চাপ দিন';
   $('next').disabled=k>=t;$('prev').disabled=k<=MIN_DATE;
   $('todaybtn').style.display=isToday(k)?'none':'block';
