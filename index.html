@@ -110,8 +110,7 @@ footer b{color:var(--text)}
   <section class="card hero">
     <div class="lbl" id="heroLbl">আজকের মোট সেল</div>
     <div class="total" id="total">৳০</div>
-    <div class="bar"><span id="dayBar"></span></div>
-    <div class="meta"><span id="dayTxt"></span><span id="cnt"></span></div>
+    <div class="meta"><span id="cnt"></span></div>
   </section>
 
   <h2>🏆 সেরা ৩ জন সেলার</h2>
@@ -164,9 +163,6 @@ function render(){
   var h=now.getHours()+now.getMinutes()/60;
   var day=isToday(cur)?Math.max(0,Math.min(1,(h-START)/(END-START))):1;
   $('heroLbl').textContent=isToday(cur)?'আজকের মোট সেল':'ওই দিনের মোট সেল';
-  $('dayTxt').textContent=day>=1?'দিন শেষ':'আজকের '+bn(Math.round(day*100))+'% সময় শেষ';
-  var pct=Math.min(1,sum/GOAL);
-  setTimeout(function(){$('dayBar').style.width=Math.max(pct*100,3)+'%'},80);
 
   var medals=["🥇","🥈","🥉"],order=[1,0,2],ph='';
   order.forEach(function(i){var x=s[i];if(!x)return;
