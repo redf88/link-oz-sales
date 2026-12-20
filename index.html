@@ -51,7 +51,9 @@ h2{font-size:16px;font-weight:600;margin:26px 4px 12px;display:flex;align-items:
 .podium{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:10px;align-items:end}
 .pod{padding:14px 8px 12px;text-align:center}
 .pod.r1{padding-top:20px;border-color:color-mix(in srgb,var(--gold) 45%,transparent);box-shadow:0 10px 30px color-mix(in srgb,var(--gold) 18%,transparent)}
-.av{width:46px;height:46px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;color:#fff;position:relative}
+.av{width:46px;height:46px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;color:#fff;position:relative;overflow:visible}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.av .medal{z-index:1}
 .r1 .av{width:54px;height:54px;font-size:21px}
 .medal{position:absolute;right:-6px;bottom:-4px;font-size:16px}
 .pod b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -139,6 +141,7 @@ function isToday(k){return k===ymd(new Date())}
 function shift(k,n){var d=parse(k);d.setDate(d.getDate()+n);var m=d.getMonth()+1,x=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(x<10?'0':'')+x}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function initial(n){var m=String(n).replace(/[^A-Za-z]/g,'');return (m.slice(0,1)||'?').toUpperCase()}
+function avatarImg(x){return '<img src="avatars/'+x.id+'.jpg" alt="" loading="lazy" onerror="this.remove()">'}
 function dataFor(k){
   var day=(SALES&&typeof SALES[k]==="object"&&SALES[k])?SALES[k]:{};
   return WORKERS.map(function(w){
@@ -166,7 +169,7 @@ function render(){
 
   var medals=["🥇","🥈","🥉"],order=[1,0,2],ph='';
   order.forEach(function(i){var x=s[i];if(!x)return;
-    ph+='<div class="card pod r'+(i+1)+'" onclick="toggleSeller(\''+x.id+'\',true)"><div class="av" style="background:'+x.color+'">'+initial(x.name)+
+    ph+='<div class="card pod r'+(i+1)+'" onclick="toggleSeller(\''+x.id+'\',true)"><div class="av"             style="background:'+x.color+'">'+initial(x.name)+avatarImg(x)+
         '<span class="medal">'+medals[i]+'</span></div><b>'+esc(x.name)+'</b><em>৳'+bn(x.amount)+'</em></div>'});
   $('podium').innerHTML=ph;
 
