@@ -274,18 +274,23 @@
         "time": "7:24 pm"
       }
     ],
-    "jahid": [
-      {
-        "link": "https://vt.tiktok.com/ZSGtEVEp2/",
-        "amount": 70,
-        "time": "6:08 pm"
-      }
-    ],
     "farhan": [
       {
         "link": "https://vt.tiktok.com/ZSGnh4aP1/",
         "amount": 70,
         "time": "8:12 pm"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZSGtShUgR/",
+        "amount": 70,
+        "time": "8:15 pm"
+      }
+    ],
+    "jahid": [
+      {
+        "link": "https://vt.tiktok.com/ZSGtEVEp2/",
+        "amount": 70,
+        "time": "6:08 pm"
       }
     ]
   },
