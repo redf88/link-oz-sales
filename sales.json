@@ -1,5 +1,57 @@
 {
   "2026-12-22": {
+    "rabbi": [
+      {
+        "link": "https://vt.tiktok.com/ZSGngsKkR/",
+        "amount": 70,
+        "time": "9:50 am"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZSGWoqjKJ/",
+        "amount": 70,
+        "time": "9:51 am"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZSG76xHey/",
+        "amount": 170,
+        "time": "11:15 am"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZSG7fq9a5/",
+        "amount": 70,
+        "time": "12:38 pm"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZSG7PvqBm/",
+        "amount": 70,
+        "time": "12:47 pm"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZSG7X5FWv/",
+        "amount": 70,
+        "time": "1:59 pm"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZSG7qP2Pe/",
+        "amount": 70,
+        "time": "2:16 pm"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZSG7bYYhx/",
+        "amount": 70,
+        "time": "2:21 pm"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZSG7pxLkb/",
+        "amount": 70,
+        "time": "2:39 pm"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZSG7sEb38/",
+        "amount": 70,
+        "time": "2:56 pm"
+      }
+    ],
     "arif": [
       {
         "link": "https://vt.tiktok.com/ZSGWnF6CB/",
@@ -92,53 +144,6 @@
         "link": "https://vt.tiktok.com/ZSG7CVckb/",
         "amount": 70,
         "time": "1:52 pm"
-      }
-    ],
-    "rabbi": [
-      {
-        "link": "https://vt.tiktok.com/ZSGngsKkR/",
-        "amount": 70,
-        "time": "9:50 am"
-      },
-      {
-        "link": "https://vt.tiktok.com/ZSGWoqjKJ/",
-        "amount": 70,
-        "time": "9:51 am"
-      },
-      {
-        "link": "https://vt.tiktok.com/ZSG76xHey/",
-        "amount": 170,
-        "time": "11:15 am"
-      },
-      {
-        "link": "https://vt.tiktok.com/ZSG7fq9a5/",
-        "amount": 70,
-        "time": "12:38 pm"
-      },
-      {
-        "link": "https://vt.tiktok.com/ZSG7PvqBm/",
-        "amount": 70,
-        "time": "12:47 pm"
-      },
-      {
-        "link": "https://vt.tiktok.com/ZSG7X5FWv/",
-        "amount": 70,
-        "time": "1:59 pm"
-      },
-      {
-        "link": "https://vt.tiktok.com/ZSG7qP2Pe/",
-        "amount": 70,
-        "time": "2:16 pm"
-      },
-      {
-        "link": "https://vt.tiktok.com/ZSG7bYYhx/",
-        "amount": 70,
-        "time": "2:21 pm"
-      },
-      {
-        "link": "https://vt.tiktok.com/ZSG7pxLkb/",
-        "amount": 70,
-        "time": "2:39 pm"
       }
     ],
     "ove": [
