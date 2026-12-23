@@ -89,7 +89,8 @@ h2{font-size:16px;font-weight:600;margin:26px 4px 12px;display:flex;align-items:
 .row .av{margin:0;width:40px;height:40px;font-size:16px;flex:none}
 .info{flex:1;min-width:0}
 .info b{font-size:15px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
-.info b em{font:700 14px Inter,'Hind Siliguri',sans-serif;font-style:normal}
+.info b span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.info b em{font:700 14px Inter,'Hind Siliguri',sans-serif;font-style:normal;flex:none}
 .info .bar{height:6px;margin-top:7px}
 footer{text-align:center;font-size:12.5px;color:var(--muted);margin-top:28px;line-height:1.7}
 footer b{color:var(--text)}
@@ -102,6 +103,21 @@ footer b{color:var(--text)}
 .dpick small{font-size:11px;color:var(--a);line-height:1.2}
 .dpick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .todaybtn{display:none;margin:-4px auto 14px;font:500 12.5px 'Hind Siliguri',sans-serif;color:var(--a);background:none;border:1px solid var(--line);border-radius:99px;padding:5px 14px;cursor:pointer}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;margin-bottom:14px}
+.tabs button{height:48px;border:0;border-radius:16px;background:transparent;color:var(--muted);font:600 16px 'Hind Siliguri',sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .25s,color .25s}
+.tabs button.active{background:linear-gradient(90deg,var(--a),var(--b));color:#fff;box-shadow:0 8px 22px var(--glow2)}
+.sale .only-time{color:var(--muted);font-size:12.5px}
+.unpaired{padding:6px;margin-top:14px}
+.urow{display:flex;align-items:center;gap:12px;padding:11px 10px}
+.urow+.urow{border-top:1px solid var(--line)}
+.urow .av{margin:0;width:38px;height:38px;font-size:15px;flex:none}
+.uinfo{flex:1;min-width:0}
+.uinfo b{font-size:14.5px;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uinfo small{color:var(--muted);font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uamt{font:700 16px Inter,'Hind Siliguri',sans-serif;color:var(--gold);flex:none}
+.utime{color:var(--muted);font-size:12px;flex:none}
+.ulink{color:var(--a);text-decoration:none;font-weight:600;font-size:13px;word-break:break-all}
+.warntag{color:var(--gold);font-size:11.5px;font-weight:600}
 #list:empty::before{content:"এই দিনে কোনো হিসাব নেই";display:block;padding:24px;text-align:center;color:var(--muted);font-size:14px}
 </style>
 </head>
@@ -120,16 +136,24 @@ footer b{color:var(--text)}
   </div>
   <button class="todaybtn" id="todaybtn">আজকের তারিখে যান</button>
 
+  <nav class="card tabs" role="tablist" aria-label="হিসাবের ধরন">
+    <button id="tab-money" role="tab" aria-selected="true" class="active" onclick="setTab('money')">টাকার হিসাব</button>
+    <button id="tab-links" role="tab" aria-selected="false" onclick="setTab('links')">লিংকের হিসাব</button>
+  </nav>
+
   <section class="card hero">
     <div class="lbl" id="heroLbl">আজকের মোট সেল</div>
     <div class="total" id="total">৳০</div>
     <div class="meta"><span id="cnt"></span></div>
   </section>
 
-  <h2>🏆 সেরা ৩ জন সেলার</h2>
+  <h2 id="unpairedTitle">⚠️ লিংক ছাড়া টাকার অঙ্ক</h2>
+  <section class="card unpaired" id="unpaired"></section>
+
+  <h2 id="podTitle">🏆 সেরা ৩ জন সেলার</h2>
   <section class="podium" id="podium"></section>
 
-  <h2>সবার হিসাব</h2>
+  <h2 id="listTitle">সবার টাকার হিসাব</h2>
   <section class="card list" id="list"></section>
 
   <footer>গ্রুপ থেকে হিসাব নিজে নিজে আপডেট হয়<br><b>LINK-OZ &lt;&gt; RBJOnChain</b></footer>
@@ -145,7 +169,14 @@ var WORKERS=[
   {id:"jishan",name:"Jishan",color:"#a3e635"}
 ];
 var GOAL=60000, START=9, END=23, MIN_DATE='2026-12-20';
-var SALES={}, cur, openId=null;
+var SALES={}, UNPAIRED={}, cur, openId=null;
+var tab='money';
+try{if(localStorage.getItem('linkoz-tab')==='links')tab='links'}catch(e){}
+function setTab(t){
+  tab=(t==='links')?'links':'money';
+  try{localStorage.setItem('linkoz-tab',tab)}catch(e){}
+  render();
+}
 function ymd(d){return d.toLocaleDateString("en-CA",{timeZone:"Asia/Dhaka"})}
 function parse(k){var p=k.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
 function isToday(k){return k===ymd(new Date())}
@@ -165,35 +196,81 @@ var bn=function(n){return Number(n).toLocaleString('en-US')};
 var $=function(i){return document.getElementById(i)};
 
 function render(){
-  var s=dataFor(cur).sort(function(a,b){return b.amount-a.amount||b.count-a.count});
+  var money=(tab!=='links');
+  $('tab-money').classList.toggle('active',money);
+  $('tab-links').classList.toggle('active',!money);
+  $('tab-money').setAttribute('aria-selected',money?'true':'false');
+  $('tab-links').setAttribute('aria-selected',money?'false':'true');
+  var s=dataFor(cur).sort(function(a,b){
+    return money?(b.amount-a.amount||b.count-a.count):(b.count-a.count||b.amount-a.amount)});
   var sum=s.reduce(function(t,x){return t+x.amount},0);
   var links=s.reduce(function(t,x){return t+x.count},0);
-  var max=s.length&&s[0].amount?s[0].amount:1;
+  var metric=function(x){return money?x.amount:x.count};
+  var max=s.length&&metric(s[0])?metric(s[0]):1;
+  var heroVal=money?sum:links;
   var t0=performance.now();
   (function tick(t){var k=Math.min((t-t0)/1000,1),e=1-Math.pow(1-k,3);
-    $('total').textContent='৳'+bn(Math.round(sum*e));if(k<1)requestAnimationFrame(tick)})(t0);
-  $('cnt').textContent='মোট '+bn(links)+' টা লিংক';
-  var now=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Dhaka"}));
-  var h=now.getHours()+now.getMinutes()/60;
-  var day=isToday(cur)?Math.max(0,Math.min(1,(h-START)/(END-START))):1;
-  $('heroLbl').textContent=isToday(cur)?'আজকের মোট সেল':'ওই দিনের মোট সেল';
+    $('total').textContent=money?('৳'+bn(Math.round(heroVal*e))):(bn(Math.round(heroVal*e))+' টা লিংক');
+    if(k<1)requestAnimationFrame(tick)})(t0);
+  $('cnt').textContent=money?'সবার টাকার হিসাব':'সবার লিংকের হিসাব';
+  $('heroLbl').textContent=money
+    ?(isToday(cur)?'আজকের মোট টাকা':'ওই দিনের মোট টাকা')
+    :(isToday(cur)?'আজকের মোট লিংক':'ওই দিনের মোট লিংক');
+  $('podTitle').textContent=money?'🏆 সেরা ৩ জন সেলার':'🏆 সবচেয়ে বেশি লিংক';
+  $('listTitle').textContent=money?'সবার টাকার হিসাব':'সবার লিংকের হিসাব';
+
+  var up=(UNPAIRED&&typeof UNPAIRED[cur]==='object'&&UNPAIRED[cur])?UNPAIRED[cur]:{};
+  var byId={}; WORKERS.forEach(function(w){byId[w.id]=w});
+  if(money){
+    $('unpairedTitle').textContent='⚠️ লিংক ছাড়া টাকার অঙ্ক';
+    var amts=Array.isArray(up.amounts)?up.amounts:[];
+    $('unpaired').innerHTML=amts.length?amts.map(function(a){
+      var w=byId[a.workerId]||{id:a.workerId,name:a.workerId,color:'#5eead4'};
+      var txt=String(a.text||'').replace(/https?:\/\/\S+/g,'').trim();
+      return '<div class="urow"><div class="av" style="background:'+w.color+'">'+initial(w.name)+avatarImg(w)+
+        '</div><div class="uinfo"><b>'+esc(w.name)+'</b><small>'+esc(txt)+'</small></div>'+
+        '<span class="utime">'+esc(a.time)+'</span><span class="uamt">৳'+bn(Number(a.amount)||0)+'</span></div>';
+    }).join(''):'<div class="empty">'+(isToday(cur)?'আজ লিংক ছাড়া কোনো টাকার অঙ্ক নেই':'ওই দিনে লিংক ছাড়া কোনো টাকার অঙ্ক ছিল না')+'</div>';
+  }else{
+    $('unpairedTitle').textContent='⚠️ টাকার অঙ্ক ছাড়া লিংক';
+    var ulinks=Array.isArray(up.links)?up.links:[];
+    $('unpaired').innerHTML=ulinks.length?ulinks.map(function(a){
+      var w=byId[a.workerId]||{id:a.workerId,name:a.workerId,color:'#5eead4'};
+      var href=/^https?:\/\//i.test(String(a.link||''))?a.link:'#';
+      return '<div class="urow"><div class="av" style="background:'+w.color+'">'+initial(w.name)+avatarImg(w)+
+        '</div><div class="uinfo"><b>'+esc(w.name)+' <span class="warntag">অঙ্ক আসেনি</span></b>'+
+        '<a class="ulink" href="'+esc(href)+'" target="_blank" rel="noopener">'+
+        esc(String(a.link||'').replace('https://',''))+'</a></div>'+
+        '<span class="utime">'+esc(a.time)+'</span></div>';
+    }).join(''):'<div class="empty">'+(isToday(cur)?'আজ অঙ্ক ছাড়া কোনো লিংক নেই':'ওই দিনে অঙ্ক ছাড়া কোনো লিংক ছিল না')+'</div>';
+  }
 
   var medals=["🥇","🥈","🥉"],order=[1,0,2],ph='';
   order.forEach(function(i){var x=s[i];if(!x)return;
-    ph+='<div class="card pod r'+(i+1)+'" onclick="toggleSeller(\''+x.id+'\',true)"><div class="av"             style="background:'+x.color+'">'+initial(x.name)+avatarImg(x)+
-        '<span class="medal">'+medals[i]+'</span></div><b>'+esc(x.name)+'</b><em>৳'+bn(x.amount)+'</em></div>'});
+    ph+='<div class="card pod r'+(i+1)+'" onclick="toggleSeller(\''+x.id+'\',true)"><div class="av" style="background:'+x.color+'">'+initial(x.name)+avatarImg(x)+
+        '<span class="medal">'+medals[i]+'</span></div><b>'+esc(x.name)+'</b><em>'+
+        (money?('৳'+bn(x.amount)):(bn(x.count)+' টা লিংক'))+'</em></div>'});
   $('podium').innerHTML=ph;
 
   $('list').innerHTML=s.map(function(x,i){
-    var det=x.sales.length?x.sales.map(function(sa){
-      return '<div class="sale"><a href="'+esc(sa.link)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+
-        esc(String(sa.link||"").replace("https://",""))+'</a><span class="time">'+esc(sa.time)+
-        '</span><span class="amt">৳'+bn(Number(sa.amount)||0)+'</span></div>'}).join("")
-      :'<div class="empty">এই দিনে কোনো সেল হয়নি</div>';
+    var det;
+    if(x.sales.length){
+      det=x.sales.map(function(sa){
+        if(money){
+          return '<div class="sale"><span class="only-time">'+esc(sa.time)+
+            '</span><span class="amt">৳'+bn(Number(sa.amount)||0)+'</span></div>';
+        }
+        return '<div class="sale"><a href="'+esc(sa.link)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+
+          esc(String(sa.link||"").replace("https://",""))+'</a><span class="time">'+esc(sa.time)+'</span></div>';
+      }).join("");
+    }else{
+      det='<div class="empty">'+(money?'এই দিনে কোনো সেল হয়নি':'এই দিনে কোনো লিংক নেই')+'</div>';
+    }
     return '<div class="seller'+(openId===x.id?' open':'')+'" id="seller-'+x.id+'">'+
       '<div class="row" onclick="toggleSeller(\''+x.id+'\')"><div class="rank">'+bn(i+1)+'</div><div class="av" style="background:'+x.color+'">'+initial(x.name)+avatarImg(x)+
-      '</div><div class="info"><b><span>'+esc(x.name)+'</span><em>৳'+bn(x.amount)+'</em></b><div class="bar"><span class="fill" data-w="'+
-      (x.amount/max*100)+'"></span></div></div><div class="chev">▾</div></div>'+
+      '</div><div class="info"><b><span>'+esc(x.name)+'</span><em>'+
+      (money?('৳'+bn(x.amount)):(bn(x.count)+' টা লিংক'))+'</em></b><div class="bar"><span class="fill" data-w="'+
+      (metric(x)/max*100)+'"></span></div></div><div class="chev">▾</div></div>'+
       '<div class="details"><div class="details-inner">'+det+'</div></div></div>'}).join('');
   setTimeout(function(){document.querySelectorAll('.fill').forEach(function(f){f.style.width=f.dataset.w+'%'})},120);
 }
@@ -219,12 +296,14 @@ $('next').onclick=function(){go(shift(cur,1))};
 $('todaybtn').onclick=function(){go(ymd(new Date()))};
 $('dp').onchange=function(){if(this.value)go(this.value)};
 function loadSales(){
-  fetch("sales.json",{cache:"no-store"}).then(function(r){
+  var get=function(f){return fetch(f,{cache:"no-store"}).then(function(r){
     if(!r.ok)throw new Error("HTTP "+r.status);return r.json();
-  }).then(function(d){
-    SALES=(d&&typeof d==="object"&&!Array.isArray(d))?d:{};
+  }).catch(function(){return null})};
+  Promise.all([get("sales.json"),get("unpaired.json")]).then(function(res){
+    if(res[0]&&typeof res[0]==="object"&&!Array.isArray(res[0]))SALES=res[0];
+    if(res[1]&&typeof res[1]==="object"&&!Array.isArray(res[1]))UNPAIRED=res[1];
     render();
-  }).catch(function(){render()});
+  });
 }
 go(ymd(new Date()));
 loadSales();
