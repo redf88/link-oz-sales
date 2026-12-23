@@ -104,13 +104,6 @@
   "2026-12-21": {
     "amounts": [
       {
-        "workerId": null,
-        "senderName": "samir",
-        "amount": 75,
-        "time": "8:12 pm",
-        "text": "75 egulo dibe 3-4 minit w8 koro"
-      },
-      {
         "workerId": "farhan",
         "senderName": "𝕱𝖆𝖗𝖍𝖆𝖓",
         "amount": 70,
