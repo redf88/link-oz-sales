@@ -105,13 +105,44 @@ footer b{color:var(--text)}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;margin-bottom:14px}
 .tabs button{height:48px;border:0;border-radius:16px;background:transparent;color:var(--muted);font:600 16px 'Hind Siliguri',sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .25s,color .25s}
 .tabs button.active{background:linear-gradient(90deg,var(--a),var(--b));color:#fff;box-shadow:0 8px 22px var(--glow2)}
-.msgcard{padding:14px 16px;margin-bottom:10px}
-.msghead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.msghead .av{margin:0;width:38px;height:38px;font-size:15px;flex:none}
-.msghead b{font-size:15px;font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.msgtime{color:var(--muted);font-size:12px;flex:none}
-.msgbubble{background:rgba(45,212,191,.12);border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:10px 14px;font-size:16px;line-height:1.5;word-break:break-word;white-space:pre-wrap}
-.msgamt{display:inline-block;margin-top:10px;font:700 15px Inter,'Hind Siliguri',sans-serif;color:var(--gold);border:1px solid var(--line);border-radius:99px;padding:3px 12px;background:var(--card)}
+/* টাকার হিসাব = WhatsApp group chat look (Rafi, 23 Dec 2026):
+   beige doodle wallpaper, white bubbles with tail, coloured sender
+   name inside the bubble, time bottom-right — scrolling feels like
+   the group chat running. CSS only, no image assets. */
+.wachat{background-color:#efeae2;border-radius:22px;padding:14px 12px 18px;min-height:300px;
+  background-image:
+    radial-gradient(circle at 18% 22%,rgba(120,105,80,.10) 0 2px,transparent 3px),
+    radial-gradient(circle at 72% 12%,rgba(120,105,80,.09) 0 3px,transparent 4px),
+    radial-gradient(circle at 88% 58%,rgba(120,105,80,.10) 0 2px,transparent 3px),
+    radial-gradient(circle at 34% 74%,rgba(120,105,80,.09) 0 3px,transparent 4px),
+    radial-gradient(circle at 58% 42%,rgba(120,105,80,.08) 0 2px,transparent 3px),
+    radial-gradient(circle at 8% 88%,rgba(120,105,80,.09) 0 2px,transparent 3px);
+  background-size:190px 190px,240px 240px,210px 210px,260px 260px,170px 170px,230px 230px;
+  box-shadow:inset 0 0 0 1px rgba(90,75,55,.12)}
+.wadate{display:table;margin:2px auto 14px;background:#fff;color:#54656f;font-size:12.5px;font-weight:600;
+  padding:5px 12px;border-radius:8px;box-shadow:0 1px 1px rgba(11,20,26,.13)}
+.warow{display:flex;align-items:flex-start;gap:7px;margin:0 0 10px;padding-right:52px}
+.warow .av{margin:0;width:30px;height:30px;font-size:13px;flex:none;box-shadow:0 1px 1px rgba(11,20,26,.18)}
+.wabubble{position:relative;background:#fff;color:#111b21;border-radius:0 8px 8px 8px;
+  padding:6px 9px 7px;box-shadow:0 1px 1px rgba(11,20,26,.13);max-width:100%;min-width:118px}
+.wabubble::before{content:"";position:absolute;left:-8px;top:0;width:8px;height:13px;background:#fff;
+  clip-path:polygon(100% 0,0 0,100% 100%)}
+.waname{display:block;font-size:13px;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw}
+.watext{display:block;font-size:15.5px;line-height:1.45;word-break:break-word;white-space:pre-wrap;padding-right:54px}
+.wameta{position:absolute;right:8px;bottom:5px;display:flex;align-items:center;gap:5px}
+.waamt{font:700 11.5px Inter,'Hind Siliguri',sans-serif;color:#008069;background:#e7f6f0;border-radius:99px;padding:1px 7px}
+.watime{font-size:11px;color:#667781;white-space:nowrap}
+.waempty{max-width:330px;margin:26px auto 10px;background:#fdf3c6;color:#54656f;text-align:center;
+  font-size:13.5px;line-height:1.65;padding:10px 16px;border-radius:10px;box-shadow:0 1px 1px rgba(11,20,26,.13)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .wachat{background-color:#0b141a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+  :root:not([data-theme="light"]) .wadate{background:#182229;color:#8696a0}
+  :root:not([data-theme="light"]) .wabubble{background:#202c33;color:#e9edef}
+  :root:not([data-theme="light"]) .wabubble::before{background:#202c33}
+  :root:not([data-theme="light"]) .watime{color:#8696a0}
+  :root:not([data-theme="light"]) .waamt{color:#00a884;background:rgba(0,168,132,.14)}
+  :root:not([data-theme="light"]) .waempty{background:#182229;color:#ffd279}
+}
 .moneyempty{padding:28px 18px;text-align:center;color:var(--muted);font-size:14.5px;line-height:1.7}
 #list:empty::before{content:"এই দিনে কোনো হিসাব নেই";display:block;padding:24px;text-align:center;color:var(--muted);font-size:14px}
 </style>
@@ -180,21 +211,25 @@ function renderMoney(){
   var up=(UNPAIRED&&typeof UNPAIRED[cur]==='object'&&UNPAIRED[cur])?UNPAIRED[cur]:{};
   var amts=Array.isArray(up.amounts)?up.amounts:[];
   var byId={}; WORKERS.forEach(function(w){byId[w.id]=w});
-  $('moneyTitle').textContent='লিংক ছাড়া টাকার অঙ্ক ('+bn(amts.length)+' টা)';
-  $('moneyList').innerHTML=amts.length?amts.map(function(a){
+  var mtotal=amts.reduce(function(s,a){return s+(Number(a.amount)||0)},0);
+  $('moneyTitle').textContent='লিংক ছাড়া টাকার অঙ্ক ('+bn(amts.length)+' টা · মোট ৳'+bn(mtotal)+')';
+  var chip=isToday(cur)?'আজ':parse(cur).toLocaleDateString('bn-BD-u-nu-latn',{day:'numeric',month:'long',year:'numeric'});
+  var body=amts.length?amts.map(function(a){
     var w=a.workerId?byId[a.workerId]:null;
     var name=w?w.name:(a.senderName||'unknown');
     var color=w?w.color:'#64748b';
     var av=w?avatarImg(w):'';
-    return '<section class="card msgcard"><div class="msghead">'+
+    return '<div class="warow">'+
       '<div class="av" style="background:'+color+'">'+initial(name)+av+'</div>'+
-      '<b>'+esc(name)+'</b><span class="msgtime">'+esc(a.time)+'</span></div>'+
-      '<div class="msgbubble">'+esc(a.text||('৳'+bn(Number(a.amount)||0)))+'</div>'+
-      '<span class="msgamt">৳'+bn(Number(a.amount)||0)+'</span></section>';
+      '<div class="wabubble"><span class="waname" style="color:'+color+'">'+esc(name)+'</span>'+
+      '<span class="watext">'+esc(a.text||('৳'+bn(Number(a.amount)||0)))+'</span>'+
+      '<span class="wameta"><span class="waamt">৳'+bn(Number(a.amount)||0)+'</span>'+
+      '<span class="watime">'+esc(a.time)+'</span></span></div></div>';
   }).join('')
-  :'<section class="card moneyempty">'+(isToday(cur)
+  :'<div class="waempty">'+(isToday(cur)
       ?'আজ লিংক ছাড়া কোনো টাকার অঙ্ক আসেনি।<br>কেউ শুধু টাকার অঙ্ক লিখলে এখানে সময়সহ উঠে যাবে।'
-      :'ওই দিনে লিংক ছাড়া কোনো টাকার অঙ্ক ছিল না।')+'</section>';
+      :'ওই দিনে লিংক ছাড়া কোনো টাকার অঙ্ক ছিল না।')+'</div>';
+  $('moneyList').innerHTML='<section class="wachat"><span class="wadate">'+esc(chip)+'</span>'+body+'</section>';
 }
 function ymd(d){return d.toLocaleDateString("en-CA",{timeZone:"Asia/Dhaka"})}
 function parse(k){var p=k.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
