@@ -217,6 +217,18 @@
         "time": "2:10 pm"
       }
     ],
+    "bins": [
+      {
+        "link": "https://vm.tiktok.com/ZSG3w8rQY/",
+        "amount": 70,
+        "time": "12:40 pm"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZSGTrk4MH/",
+        "amount": 220,
+        "time": "2:56 pm"
+      }
+    ],
     "rbj": [
       {
         "link": "https://vt.tiktok.com/ZSG3aPh8n/",
@@ -256,13 +268,6 @@
         "link": "https://vt.tiktok.com/ZSG3gm9w5/",
         "amount": 70,
         "time": "11:09 am"
-      }
-    ],
-    "bins": [
-      {
-        "link": "https://vm.tiktok.com/ZSG3w8rQY/",
-        "amount": 70,
-        "time": "12:40 pm"
       }
     ]
   },
