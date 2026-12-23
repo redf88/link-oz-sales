@@ -119,6 +119,15 @@ footer b{color:var(--text)}
     radial-gradient(circle at 8% 88%,rgba(120,105,80,.09) 0 2px,transparent 3px);
   background-size:190px 190px,240px 240px,210px 210px,260px 260px,170px 170px,230px 230px;
   box-shadow:inset 0 0 0 1px rgba(90,75,55,.12)}
+.wahead{display:flex;align-items:center;gap:10px;background:#008069;color:#fff;
+  margin:-14px -12px 14px;padding:9px 12px;border-radius:22px 22px 0 0;
+  position:sticky;top:6px;z-index:5;box-shadow:0 1px 3px rgba(11,20,26,.25)}
+.wahead .back{flex:none;display:flex;opacity:.95}
+.wahead .glogo{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;background:#dfe5e7}
+.wahead .ginfo{flex:1;min-width:0;line-height:1.25}
+.wahead .gname{display:block;font-size:16.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wahead .gsub{display:block;font-size:12px;color:rgba(255,255,255,.82);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wahead .gicons{flex:none;display:flex;align-items:center;gap:18px;opacity:.95}
 .wadate{display:table;margin:2px auto 14px;background:#fff;color:#54656f;font-size:12.5px;font-weight:600;
   padding:5px 12px;border-radius:8px;box-shadow:0 1px 1px rgba(11,20,26,.13)}
 .warow{display:flex;align-items:flex-start;gap:7px;margin:0 0 10px;padding-right:52px}
@@ -136,6 +145,8 @@ footer b{color:var(--text)}
   font-size:13.5px;line-height:1.65;padding:10px 16px;border-radius:10px;box-shadow:0 1px 1px rgba(11,20,26,.13)}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) .wachat{background-color:#0b141a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+  :root:not([data-theme="light"]) .wahead{background:#202c33}
+  :root:not([data-theme="light"]) .wahead .gsub{color:#8696a0}
   :root:not([data-theme="light"]) .wadate{background:#182229;color:#8696a0}
   :root:not([data-theme="light"]) .wabubble{background:#202c33;color:#e9edef}
   :root:not([data-theme="light"]) .wabubble::before{background:#202c33}
@@ -229,7 +240,17 @@ function renderMoney(){
   :'<div class="waempty">'+(isToday(cur)
       ?'আজ লিংক ছাড়া কোনো টাকার অঙ্ক আসেনি।<br>কেউ শুধু টাকার অঙ্ক লিখলে এখানে সময়সহ উঠে যাবে।'
       :'ওই দিনে লিংক ছাড়া কোনো টাকার অঙ্ক ছিল না।')+'</div>';
-  $('moneyList').innerHTML='<section class="wachat"><span class="wadate">'+esc(chip)+'</span>'+body+'</section>';
+  var members=WORKERS.map(function(w){return w.name}).join(', ');
+  var head='<div class="wahead"><span class="back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></span>'+
+    '<img class="glogo" src="logo.jpg" alt="Link-0Z group logo">'+
+    '<span class="ginfo"><span class="gname">Link-0Z</span>'+
+    '<span class="gsub">'+esc(members)+'</span></span>'+
+    '<span class="gicons">'+
+    '<svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4z"/></svg>'+
+    '<svg width="21" height="21" viewBox="0 0 24 24" fill="#fff"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>'+
+    '<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg>'+
+    '</span></div>';
+  $('moneyList').innerHTML='<section class="wachat">'+head+'<span class="wadate">'+esc(chip)+'</span>'+body+'</section>';
 }
 function ymd(d){return d.toLocaleDateString("en-CA",{timeZone:"Asia/Dhaka"})}
 function parse(k){var p=k.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
