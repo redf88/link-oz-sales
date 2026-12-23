@@ -240,6 +240,33 @@
         "time": "5:30 pm"
       }
     ],
+    "rasel": [
+      {
+        "link": "https://vt.tiktok.com/ZSG3hXAx7/",
+        "amount": 250,
+        "time": "8:21 am"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZSG3CMdWY/",
+        "amount": 70,
+        "time": "10:21 am"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZSG3vRHkE/",
+        "amount": 70,
+        "time": "12:08 pm"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZSGTF5FV7/",
+        "amount": 70,
+        "time": "2:10 pm"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZSGTQYa5g/",
+        "amount": 70,
+        "time": "5:00 pm"
+      }
+    ],
     "rafi": [
       {
         "link": "https://vt.tiktok.com/ZSGckTjUg/",
@@ -275,28 +302,6 @@
         "link": "https://vt.tiktok.com/ZSGTJww4u/",
         "amount": 75,
         "time": "1:29 pm"
-      }
-    ],
-    "rasel": [
-      {
-        "link": "https://vt.tiktok.com/ZSG3hXAx7/",
-        "amount": 250,
-        "time": "8:21 am"
-      },
-      {
-        "link": "https://vt.tiktok.com/ZSG3CMdWY/",
-        "amount": 70,
-        "time": "10:21 am"
-      },
-      {
-        "link": "https://vt.tiktok.com/ZSG3vRHkE/",
-        "amount": 70,
-        "time": "12:08 pm"
-      },
-      {
-        "link": "https://vt.tiktok.com/ZSGTF5FV7/",
-        "amount": 70,
-        "time": "2:10 pm"
       }
     ],
     "bins": [
