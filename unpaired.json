@@ -4,37 +4,9 @@
       {
         "workerId": "junaid",
         "senderName": "Junaid evan",
-        "amount": 1,
-        "time": "9:06 am",
-        "text": "১/২ ঘন্টা পরে দিও"
-      },
-      {
-        "workerId": "ove",
-        "senderName": "OVE",
-        "amount": 23,
-        "time": "9:53 am",
-        "text": "23/12/26"
-      },
-      {
-        "workerId": "junaid",
-        "senderName": "Junaid evan",
         "amount": 70,
         "time": "10:51 am",
         "text": "৭০"
-      },
-      {
-        "workerId": null,
-        "senderName": "𝑷𝒓𝒊𝒚𝒂𝒏𝒌𝒂",
-        "amount": 146,
-        "time": "12:06 pm",
-        "text": "146 like এ 0.23 সেন্ড কেটেছে"
-      },
-      {
-        "workerId": "junaid",
-        "senderName": "Junaid evan",
-        "amount": 70,
-        "time": "12:22 pm",
-        "text": "৭০ টাকা অডার লাইক ভিউ আসে নাই চেক!"
       }
     ],
     "links": [
@@ -57,13 +29,6 @@
   },
   "2026-12-22": {
     "amounts": [
-      {
-        "workerId": "ove",
-        "senderName": "OVE",
-        "amount": 22,
-        "time": "10:00 am",
-        "text": "22/12/26"
-      },
       {
         "workerId": "ove",
         "senderName": "OVE",
@@ -139,13 +104,6 @@
   "2026-12-21": {
     "amounts": [
       {
-        "workerId": "rafi",
-        "senderName": "RA Fi",
-        "amount": 10,
-        "time": "12:51 pm",
-        "text": "১০.৩০ এ দিছি ১ বেজে গেছে কোনো খবর নাই"
-      },
-      {
         "workerId": null,
         "senderName": "samir",
         "amount": 75,
@@ -196,13 +154,6 @@
     "amounts": [
       {
         "workerId": null,
-        "senderName": "𝑷𝒓𝒊𝒚𝒂𝒏𝒌𝒂",
-        "amount": 12,
-        "time": "1:15 am",
-        "text": "12:54 এ দিলাম"
-      },
-      {
-        "workerId": null,
         "senderName": "𝕱𝖆𝖗𝖍𝖆𝖓",
         "amount": 70,
         "time": "9:13 am",
@@ -251,13 +202,6 @@
         "text": "৭৫"
       },
       {
-        "workerId": "ove",
-        "senderName": "OVE",
-        "amount": 20,
-        "time": "10:50 am",
-        "text": "20/12/26"
-      },
-      {
         "workerId": "rabbi",
         "senderName": "..",
         "amount": 240,
@@ -277,13 +221,6 @@
         "amount": 240,
         "time": "3:45 pm",
         "text": "240 foryoy"
-      },
-      {
-        "workerId": "rafi",
-        "senderName": "RA Fi",
-        "amount": 800,
-        "time": "7:27 pm",
-        "text": "৮০০ লাইক কে দিবে?"
       },
       {
         "workerId": "rafi",
