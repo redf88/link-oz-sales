@@ -35,6 +35,13 @@
         "amount": 30,
         "time": "7:38 pm",
         "text": "৩০"
+      },
+      {
+        "workerId": "rabbi",
+        "senderName": "..",
+        "amount": 70,
+        "time": "8:47 pm",
+        "text": "70"
       }
     ],
     "links": [
