@@ -1,6 +1,14 @@
 {
   "2026-12-24": {
-    "amounts": [],
+    "amounts": [
+      {
+        "workerId": "arif",
+        "senderName": "Arif Adnan",
+        "amount": 70,
+        "time": "11:02 am",
+        "text": "৭০"
+      }
+    ],
     "links": [
       {
         "workerId": "jahid",
