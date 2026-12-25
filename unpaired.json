@@ -11,11 +11,6 @@
     ],
     "links": [
       {
-        "workerId": "bins",
-        "link": "https://vt.tiktok.com/ZStJoA8cb/",
-        "time": "6:24 pm"
-      },
-      {
         "workerId": "arif",
         "link": "https://vt.tiktok.com/ZSteYxfrk/",
         "time": "7:54 pm"
@@ -29,6 +24,11 @@
         "workerId": "ove",
         "link": "https://vt.tiktok.com/ZSteruc1c/",
         "time": "8:49 pm"
+      },
+      {
+        "workerId": "bins",
+        "link": "https://vt.tiktok.com/ZStehG1Vo/",
+        "time": "9:19 pm"
       }
     ]
   },
