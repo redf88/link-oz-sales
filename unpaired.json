@@ -1,6 +1,14 @@
 {
   "2026-12-25": {
-    "amounts": [],
+    "amounts": [
+      {
+        "workerId": "rafi",
+        "senderName": "RA Fi",
+        "amount": 175,
+        "time": "5:57 pm",
+        "text": "175"
+      }
+    ],
     "links": [
       {
         "workerId": "bins",
