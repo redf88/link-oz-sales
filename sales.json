@@ -1,37 +1,5 @@
 {
   "2026-12-25": {
-    "rafi": [
-      {
-        "link": "https://vt.tiktok.com/ZSGoXbqoc/",
-        "amount": 125,
-        "time": "9:12 am"
-      },
-      {
-        "link": "https://vt.tiktok.com/ZSt1GUm8h/",
-        "amount": 75,
-        "time": "9:13 am"
-      },
-      {
-        "link": "https://vt.tiktok.com/ZSt1GhSXt/",
-        "amount": 75,
-        "time": "9:14 am"
-      },
-      {
-        "link": "https://vt.tiktok.com/ZSt1GDtPg/",
-        "amount": 75,
-        "time": "9:14 am"
-      },
-      {
-        "link": "https://vt.tiktok.com/ZSt1G3Lno/",
-        "amount": 210,
-        "time": "9:15 am"
-      },
-      {
-        "link": "https://vt.tiktok.com/ZSt1taE7Y/",
-        "amount": 70,
-        "time": "9:19 am"
-      }
-    ],
     "rabbi": [
       {
         "link": "https://vt.tiktok.com/ZSt1tf3hD/",
@@ -62,6 +30,43 @@
         "link": "https://vt.tiktok.com/ZSt1GsPUV/",
         "amount": 70,
         "time": "9:22 am"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZSt1tTP33/",
+        "amount": 220,
+        "time": "9:23 am"
+      }
+    ],
+    "rafi": [
+      {
+        "link": "https://vt.tiktok.com/ZSGoXbqoc/",
+        "amount": 125,
+        "time": "9:12 am"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZSt1GUm8h/",
+        "amount": 75,
+        "time": "9:13 am"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZSt1GhSXt/",
+        "amount": 75,
+        "time": "9:14 am"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZSt1GDtPg/",
+        "amount": 75,
+        "time": "9:14 am"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZSt1G3Lno/",
+        "amount": 210,
+        "time": "9:15 am"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZSt1taE7Y/",
+        "amount": 70,
+        "time": "9:19 am"
       }
     ],
     "arif": [
