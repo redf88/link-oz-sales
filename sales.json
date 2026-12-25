@@ -270,18 +270,23 @@
         "time": "10:24 am"
       }
     ],
-    "rasel": [
-      {
-        "link": "https://vt.tiktok.com/ZSt13mAyy/",
-        "amount": 70,
-        "time": "10:06 am"
-      }
-    ],
     "bins": [
       {
         "link": "https://vt.tiktok.com/ZSt13oKFY/",
         "amount": 70,
         "time": "10:13 am"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZSt1oYeUD/",
+        "amount": 170,
+        "time": "11:18 am"
+      }
+    ],
+    "rasel": [
+      {
+        "link": "https://vt.tiktok.com/ZSt13mAyy/",
+        "amount": 70,
+        "time": "10:06 am"
       }
     ]
   },
