@@ -1,6 +1,14 @@
 {
   "2026-12-26": {
-    "amounts": [],
+    "amounts": [
+      {
+        "workerId": "jahid",
+        "senderName": "J_A_H_I_D",
+        "amount": 130,
+        "time": "11:54 am",
+        "text": "১৩০"
+      }
+    ],
     "links": []
   },
   "2026-12-25": {
