@@ -314,6 +314,18 @@
         "time": "4:30 pm"
       }
     ],
+    "bins": [
+      {
+        "link": "https://vt.tiktok.com/ZSteafXf3/",
+        "amount": 70,
+        "time": "12:27 pm"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZStRx1DR6/",
+        "amount": 70,
+        "time": "4:45 pm"
+      }
+    ],
     "jishan": [
       {
         "link": "https://vt.tiktok.com/ZStdqfoTa/",
@@ -326,13 +338,6 @@
         "link": "https://vt.tiktok.com/ZSteHXstF/",
         "amount": 70,
         "time": "11:47 am"
-      }
-    ],
-    "bins": [
-      {
-        "link": "https://vt.tiktok.com/ZSteafXf3/",
-        "amount": 70,
-        "time": "12:27 pm"
       }
     ]
   },
