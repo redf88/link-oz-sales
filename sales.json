@@ -62,11 +62,6 @@
         "time": "1:38 pm"
       },
       {
-        "link": "https://vt.tiktok.com/ZStLwomKQ/",
-        "amount": 70,
-        "time": "1:48 pm"
-      },
-      {
         "link": "https://vt.tiktok.com/ZStLKQ6YM/",
         "amount": 220,
         "time": "1:52 pm"
@@ -100,11 +95,6 @@
         "link": "https://vt.tiktok.com/ZStNrGS97/",
         "amount": 70,
         "time": "4:17 pm"
-      },
-      {
-        "link": "https://vt.tiktok.com/ZStNAYJNf/",
-        "amount": 70,
-        "time": "4:55 pm"
       },
       {
         "link": "https://vt.tiktok.com/ZStNfmXrL/",
@@ -199,11 +189,6 @@
         "time": "10:59 am"
       },
       {
-        "link": "https://vt.tiktok.com/ZStLQ5qkr/",
-        "amount": 70,
-        "time": "11:05 am"
-      },
-      {
         "link": "https://vt.tiktok.com/ZStLCSd8a/",
         "amount": 70,
         "time": "11:12 am"
@@ -294,11 +279,6 @@
         "time": "5:51 pm"
       },
       {
-        "link": "https://vt.tiktok.com/ZStNaATmM/",
-        "amount": 70,
-        "time": "5:58 pm"
-      },
-      {
         "link": "https://vt.tiktok.com/ZStNmSAAh/",
         "amount": 70,
         "time": "6:02 pm"
@@ -386,11 +366,6 @@
         "time": "2:37 pm"
       },
       {
-        "link": "https://vt.tiktok.com/ZStNdjDUY/",
-        "amount": 70,
-        "time": "2:37 pm"
-      },
-      {
         "link": "https://vt.tiktok.com/ZStNddTft/",
         "amount": 70,
         "time": "2:37 pm"
@@ -404,11 +379,6 @@
         "link": "https://vt.tiktok.com/ZStNdpYCb/",
         "amount": 130,
         "time": "2:44 pm"
-      },
-      {
-        "link": "https://vt.tiktok.com/ZStNMWLhU/",
-        "amount": 130,
-        "time": "4:06 pm"
       },
       {
         "link": "https://vt.tiktok.com/ZStNhYQS1/",
@@ -655,11 +625,6 @@
         "time": "4:43 pm"
       },
       {
-        "link": "https://vt.tiktok.com/ZStNys1ey/",
-        "amount": 170,
-        "time": "5:34 pm"
-      },
-      {
         "link": "https://vt.tiktok.com/ZStNmcEhd/",
         "amount": 70,
         "time": "6:07 pm"
@@ -745,11 +710,6 @@
         "link": "https://vt.tiktok.com/ZStNC1J5H/",
         "amount": 70,
         "time": "6:53 pm"
-      },
-      {
-        "link": "https://vt.tiktok.com/ZStN3PSMX/",
-        "amount": 70,
-        "time": "9:29 pm"
       }
     ],
     "rbj": [
@@ -767,28 +727,6 @@
         "link": "https://vt.tiktok.com/ZStNWBQqm/",
         "amount": 250,
         "time": "8:49 pm"
-      }
-    ],
-    "jishan": [
-      {
-        "link": "https://vt.tiktok.com/ZStLXwn4p/",
-        "amount": 130,
-        "time": "11:26 am"
-      },
-      {
-        "link": "https://vt.tiktok.com/ZStL7hq9r/",
-        "amount": 250,
-        "time": "12:59 pm"
-      },
-      {
-        "link": "https://vt.tiktok.com/ZStL75X6F/",
-        "amount": 75,
-        "time": "1:01 pm"
-      },
-      {
-        "link": "https://vt.tiktok.com/ZStL384Vs/",
-        "amount": 75,
-        "time": "1:22 pm"
       }
     ],
     "jahid": [
@@ -816,6 +754,23 @@
         "link": "https://vt.tiktok.com/ZStNHjjas/",
         "amount": 75,
         "time": "6:19 pm"
+      }
+    ],
+    "jishan": [
+      {
+        "link": "https://vt.tiktok.com/ZStLXwn4p/",
+        "amount": 130,
+        "time": "11:26 am"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZStL7hq9r/",
+        "amount": 250,
+        "time": "12:59 pm"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZStL384Vs/",
+        "amount": 75,
+        "time": "1:22 pm"
       }
     ],
     "bins": [
