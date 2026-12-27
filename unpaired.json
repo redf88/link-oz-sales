@@ -3,11 +3,6 @@
     "amounts": [],
     "links": [
       {
-        "workerId": "rafi",
-        "link": "https://vt.tiktok.com/ZStNGS4RT/",
-        "time": "8:23 pm"
-      },
-      {
         "workerId": "ove",
         "link": "https://vt.tiktok.com/ZStN71Td3/",
         "time": "8:59 pm"
@@ -28,11 +23,6 @@
         "time": "9:18 pm"
       },
       {
-        "workerId": "arif",
-        "link": "https://vt.tiktok.com/ZStN3fPN4/",
-        "time": "9:31 pm"
-      },
-      {
         "workerId": "rafi",
         "link": "https://vt.tiktok.com/ZStN3A6PJ/",
         "time": "9:32 pm"
@@ -41,6 +31,11 @@
         "workerId": "rafi",
         "link": "https://vt.tiktok.com/ZStNTkoJ9/",
         "time": "9:39 pm"
+      },
+      {
+        "workerId": "arif",
+        "link": "https://vt.tiktok.com/ZStNTja8C/",
+        "time": "9:40 pm"
       }
     ]
   },
