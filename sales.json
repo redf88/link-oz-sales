@@ -145,18 +145,6 @@
         "time": "10:55 am"
       }
     ],
-    "bins": [
-      {
-        "link": "https://vt.tiktok.com/ZSt8DaQLG/",
-        "amount": 70,
-        "time": "8:40 am"
-      },
-      {
-        "link": "https://vt.tiktok.com/ZStLyTyLG/",
-        "amount": 70,
-        "time": "9:47 am"
-      }
-    ],
     "ove": [
       {
         "link": "https://vt.tiktok.com/ZStLCn8QE/",
@@ -167,6 +155,23 @@
         "link": "https://vt.tiktok.com/ZStLXQFpV/",
         "amount": 70,
         "time": "11:24 am"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZStLxfeR9/",
+        "amount": 240,
+        "time": "11:25 am"
+      }
+    ],
+    "bins": [
+      {
+        "link": "https://vt.tiktok.com/ZSt8DaQLG/",
+        "amount": 70,
+        "time": "8:40 am"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZStLyTyLG/",
+        "amount": 70,
+        "time": "9:47 am"
       }
     ],
     "jahid": [
