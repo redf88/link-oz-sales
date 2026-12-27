@@ -1,7 +1,13 @@
 {
   "2026-12-27": {
     "amounts": [],
-    "links": []
+    "links": [
+      {
+        "workerId": "bins",
+        "link": "https://vt.tiktok.com/ZSt8DaQLG/",
+        "time": "8:40 am"
+      }
+    ]
   },
   "2026-12-26": {
     "amounts": [
