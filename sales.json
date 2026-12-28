@@ -628,23 +628,6 @@
         "time": "6:42 pm"
       }
     ],
-    "farhan": [
-      {
-        "link": "https://vt.tiktok.com/ZStYqMXNn/",
-        "amount": 75,
-        "time": "1:28 pm"
-      },
-      {
-        "link": "https://vt.tiktok.com/ZStYccqUn/",
-        "amount": 70,
-        "time": "2:23 pm"
-      },
-      {
-        "link": "https://vt.tiktok.com/ZStYTpNBa/",
-        "amount": 70,
-        "time": "2:58 pm"
-      }
-    ],
     "rasel": [
       {
         "link": "https://vt.tiktok.com/ZStYex3FS/",
@@ -660,6 +643,28 @@
         "link": "https://vt.tiktok.com/ZSt2sQFjg/",
         "amount": 70,
         "time": "7:55 pm"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZSt2tMVjH/",
+        "amount": 70,
+        "time": "8:10 pm"
+      }
+    ],
+    "farhan": [
+      {
+        "link": "https://vt.tiktok.com/ZStYqMXNn/",
+        "amount": 75,
+        "time": "1:28 pm"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZStYccqUn/",
+        "amount": 70,
+        "time": "2:23 pm"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZStYTpNBa/",
+        "amount": 70,
+        "time": "2:58 pm"
       }
     ]
   },
