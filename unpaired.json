@@ -1,6 +1,14 @@
 {
   "2026-12-28": {
-    "amounts": [],
+    "amounts": [
+      {
+        "workerId": null,
+        "senderName": "𝑷𝒓𝒊𝒚𝒂𝒏𝒌𝒂",
+        "amount": 175,
+        "time": "10:20 am",
+        "text": "175"
+      }
+    ],
     "links": []
   },
   "2026-12-27": {
