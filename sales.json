@@ -77,38 +77,6 @@
         "time": "2:23 pm"
       }
     ],
-    "rafi": [
-      {
-        "link": "https://vt.tiktok.com/ZStYd3jwN/",
-        "amount": 75,
-        "time": "9:01 am"
-      },
-      {
-        "link": "https://vt.tiktok.com/ZStYR1t8t/",
-        "amount": 75,
-        "time": "9:02 am"
-      },
-      {
-        "link": "https://vt.tiktok.com/ZStYFJ4PA/",
-        "amount": 125,
-        "time": "9:32 am"
-      },
-      {
-        "link": "https://vt.tiktok.com/ZStYFVJku/",
-        "amount": 125,
-        "time": "9:38 am"
-      },
-      {
-        "link": "https://vt.tiktok.com/ZStNhAG2h/",
-        "amount": 125,
-        "time": "9:44 am"
-      },
-      {
-        "link": "https://vt.tiktok.com/ZStYjLCJC/",
-        "amount": 1000,
-        "time": "9:54 am"
-      }
-    ],
     "junaid": [
       {
         "link": "https://vt.tiktok.com/ZStY1Jdnm/",
@@ -194,6 +162,43 @@
         "link": "https://vt.tiktok.com/ZStYKrKbA/",
         "amount": 130,
         "time": "2:50 pm"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZStYKUoa6/",
+        "amount": 70,
+        "time": "2:51 pm"
+      }
+    ],
+    "rafi": [
+      {
+        "link": "https://vt.tiktok.com/ZStYd3jwN/",
+        "amount": 75,
+        "time": "9:01 am"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZStYR1t8t/",
+        "amount": 75,
+        "time": "9:02 am"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZStYFJ4PA/",
+        "amount": 125,
+        "time": "9:32 am"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZStYFVJku/",
+        "amount": 125,
+        "time": "9:38 am"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZStNhAG2h/",
+        "amount": 125,
+        "time": "9:44 am"
+      },
+      {
+        "link": "https://vt.tiktok.com/ZStYjLCJC/",
+        "amount": 1000,
+        "time": "9:54 am"
       }
     ],
     "arif": [
